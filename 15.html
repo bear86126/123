@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15秒猜歌王 ✨ Y2K 夢幻 CD 猜歌派對</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Quicksand:wght@600;700&family=VT323&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FFF9EB;
+      --sakura: #FFE4F2;
+      --lavender: #EFE6FF;
+      --mint: #E2FBF4;
+      --ink: #4A3B52;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'Quicksand', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(255, 228, 242, 0.96) 0%, transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(226, 251, 244, 0.96) 0%, transparent 46%),
+        radial-gradient(circle at 82% 86%, rgba(239, 230, 255, 0.96) 0%, transparent 50%),
+        radial-gradient(circle at 16% 84%, rgba(255, 249, 235, 0.96) 0%, transparent 50%),
+        linear-gradient(135deg, #FFF9EB 0%, #FFE4F2 35%, #EFE6FF 70%, #E2FBF4 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 馬卡龍點點紋理 */
+    .polka-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(rgba(255, 148, 194, 0.24) 2.5px, transparent 2.5px),
+        radial-gradient(rgba(165, 180, 252, 0.22) 2.5px, transparent 2.5px);
+      background-size: 34px 34px;
+      background-position: 0 0, 17px 17px;
+    }
+
+    .font-lcd { font-family: 'VT323', monospace; }
+
+    /* 夢幻玻璃卡片 */
+    .dreamy-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2.5px solid #FFFFFF;
+      box-shadow:
+        0 10px 28px rgba(181, 139, 255, 0.16),
+        0 2px 8px rgba(255, 126, 182, 0.12),
+        inset 0 0 0 1.5px rgba(255, 182, 217, 0.42);
+      border-radius: 26px;
+    }
+
+    .dashed-pastel {
+      border: 2px dashed rgba(212, 165, 235, 0.78);
+      border-radius: 20px;
+    }
+
+    /* Y2K 果凍立體膠囊鈕扣 */
+    .jelly-btn {
+      position: relative;
+      border-radius: 9999px;
+      border: 2px solid #FFFFFF;
+      font-weight: 900;
+      box-shadow:
+        0 5px 0 rgba(138, 108, 166, 0.24),
+        0 8px 18px rgba(181, 139, 255, 0.22),
+        inset 0 3px 6px rgba(255, 255, 255, 0.78);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .jelly-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow:
+        0 7px 0 rgba(138, 108, 166, 0.24),
+        0 12px 22px rgba(181, 139, 255, 0.28),
+        inset 0 3px 8px rgba(255, 255, 255, 0.88);
+    }
+    .jelly-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 rgba(138, 108, 166, 0.24),
+        0 3px 8px rgba(181, 139, 255, 0.18),
+        inset 0 2px 4px rgba(255, 255, 255, 0.6);
+    }
+    .jelly-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(138, 108, 166, 0.16);
+    }
+
+    /* 可愛圓形鈕扣 */
+    .sewing-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 2.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 4px 0 rgba(126, 97, 148, 0.22),
+        inset 0 0 0 2.5px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.06);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .sewing-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.04); }
+    .sewing-btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 1px 0 rgba(126, 97, 148, 0.22), inset 0 0 0 2.5px rgba(255, 255, 255, 0.45);
+    }
+
+    /* 夢幻輸入框 */
+    .dreamy-input {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #E5D4F3;
+      border-radius: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dreamy-input:focus {
+      outline: none;
+      border-color: #FF8AC6;
+      box-shadow: 0 0 0 4px rgba(255, 138, 198, 0.2);
+    }
+
+    /* ==================== Y2K 方形透明壓克力 CD 播放器 ==================== */
+    .acrylic-player {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(244,238,255,0.52) 52%, rgba(255,235,246,0.68) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      box-shadow:
+        0 18px 42px rgba(173, 145, 214, 0.28),
+        0 4px 14px rgba(255, 152, 203, 0.2),
+        inset 0 2px 14px rgba(255, 255, 255, 0.96),
+        inset 0 -6px 16px rgba(190, 175, 220, 0.25);
+    }
+    .acrylic-player::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    .acrylic-tray {
+      position: relative;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.82), rgba(235,228,248,0.45));
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 6px 18px rgba(145, 125, 185, 0.2),
+        inset 0 -4px 10px rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+    }
+
+    /* 實體手繪 CD 光碟 */
+    .cd-disc {
+      position: relative;
+      border-radius: 50%;
+      box-shadow:
+        0 10px 24px rgba(120, 95, 155, 0.24),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      will-change: transform;
+      user-select: none;
+    }
+    .cd-holo-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(
+        from 20deg,
+        rgba(255, 182, 222, 0.34),
+        rgba(255, 245, 178, 0.28),
+        rgba(176, 245, 225, 0.3),
+        rgba(178, 216, 255, 0.32),
+        rgba(218, 186, 255, 0.32),
+        rgba(255, 182, 222, 0.34)
+      );
+      mix-blend-mode: overlay;
+    }
+    .cd-spindle-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28%;
+      height: 28%;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(255,255,255,0.96) 0%,
+        rgba(245,238,252,0.95) 44%,
+        rgba(255,255,255,0.45) 45%,
+        rgba(255,255,255,0.22) 78%,
+        rgba(255,255,255,0.85) 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 2px 5px rgba(145, 120, 175, 0.28);
+      pointer-events: none;
+    }
+
+    /* CD 旋轉動畫 */
+    @keyframes spinCD {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .cd-spinning {
+      animation: spinCD 5.5s linear infinite;
+      animation-play-state: running;
+    }
+    .cd-paused {
+      animation: spinCD 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    /* 換題目時的弧線飛出 / 飛入 */
+    @keyframes cdEjectArc {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: translate(-55px, -32px) scale(0.9) rotate(-140deg); opacity: 0.85; }
+      100% { transform: translate(-155px, 24px) scale(0.55) rotate(-290deg); opacity: 0; }
+    }
+    @keyframes cdInsertArc {
+      0% { transform: translate(-155px, -24px) scale(0.55) rotate(-260deg); opacity: 0; }
+      55% { transform: translate(-32px, -14px) scale(0.96) rotate(-65deg); opacity: 0.95; }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .anim-cd-eject { animation: cdEjectArc 0.36s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards; }
+    .anim-cd-insert { animation: cdInsertArc 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* LCD 點陣螢幕 */
+    .lcd-screen {
+      background: linear-gradient(180deg, #E8F4E5 0%, #D5E9D3 100%);
+      border: 2px solid rgba(155, 175, 160, 0.6);
+      box-shadow: inset 0 2px 6px rgba(90, 115, 95, 0.24);
+      border-radius: 12px;
+      color: #35503D;
+    }
+
+    /* 壓克力機身實體感按鍵 */
+    .hw-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1EBFA 100%);
+      border: 1.5px solid #FFFFFF;
+      border-radius: 12px;
+      box-shadow:
+        0 3px 0 rgba(154, 134, 184, 0.34),
+        0 4px 8px rgba(154, 134, 184, 0.16),
+        inset 0 1px 2px #FFFFFF;
+      transition: all 0.1s ease;
+      cursor: pointer;
+    }
+    .hw-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFEAF5 100%);
+    }
+    .hw-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(154, 134, 184, 0.34);
+    }
+
+    /* 左側半圓弧形 CD 轉盤 */
+    .cd-wheel-stage {
+      position: relative;
+      height: 440px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .cd-wheel-stage:active { cursor: grabbing; }
+
+    .wheel-cd-slot {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      margin-left: -59px;
+      margin-top: -59px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      cursor: pointer;
+      will-change: transform, opacity;
+    }
+    .wheel-cd-slot:hover .cd-disc {
+      box-shadow: 0 0 0 3px #FF8AC6, 0 12px 26px rgba(255, 126, 182, 0.36);
+    }
+    .wheel-cd-slot.is-playing-in-deck {
+      pointer-events: none;
+    }
+
+    /* 漂浮小精靈 */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .float-mascot { animation: floatSoft 3.4s ease-in-out infinite; }
+    .float-slow { animation: floatSoft 5.2s ease-in-out infinite; }
+
+    /* FLIP 飛行光碟層 */
+    #flying-cd-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* ==================== Y2K 空白專輯包裝 (DIY Album Sleeve) ==================== */
+    .diy-sleeve-wrap {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .diy-sleeve-wrap:hover {
+      transform: translateY(-3px);
+    }
+    .diy-album-sleeve {
+      position: relative;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 240, 248, 0.92) 55%, rgba(238, 232, 255, 0.94) 100%);
+      border: 2.5px solid #FFFFFF;
+      border-radius: 22px;
+      box-shadow:
+        0 10px 24px rgba(173, 145, 214, 0.22),
+        inset 0 0 0 2px rgba(255, 182, 217, 0.45);
+    }
+    .diy-peek-cd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      margin-top: -48px;
+      z-index: 1;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 35deg,
+          #F8FAFC,
+          #FFE4F2,
+          #E0F2FE,
+          #FEF9C3,
+          #E9D5FF,
+          #D1FAE5,
+          #F8FAFC
+        );
+      border: 2px solid #FFFFFF;
+      box-shadow:
+        0 8px 20px rgba(138, 108, 166, 0.28),
+        inset 0 0 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .diy-sleeve-wrap:hover .diy-peek-cd {
+      transform: translateX(26px) rotate(28deg);
+    }
+
+    /* 展開後的互動空白 CD-R 光碟 */
+    @keyframes diyCdSlideOut {
+      0% { transform: translateX(-90px) scale(0.55) rotate(-110deg); opacity: 0; }
+      65% { transform: translateX(10px) scale(1.03) rotate(6deg); opacity: 1; }
+      100% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .diy-expanded-cd {
+      position: relative;
+      width: min(92vw, 390px);
+      height: min(92vw, 390px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.88) 42%, rgba(243, 232, 255, 0.88) 100%),
+        conic-gradient(
+          from 0deg,
+          rgba(255, 182, 222, 0.45),
+          rgba(255, 245, 178, 0.42),
+          rgba(176, 245, 225, 0.45),
+          rgba(178, 216, 255, 0.48),
+          rgba(218, 186, 255, 0.45),
+          rgba(255, 182, 222, 0.45)
+        );
+      border: 4px solid #FFFFFF;
+      box-shadow:
+        0 24px 60px rgba(84, 58, 110, 0.34),
+        0 0 0 6px rgba(255, 255, 255, 0.45),
+        inset 0 0 28px rgba(255, 255, 255, 0.92);
+      animation: diyCdSlideOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .diy-expanded-cd::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px dashed rgba(214, 155, 210, 0.65);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col relative">
+  <!-- 背景點點與手繪漂浮裝飾 -->
+  <div class="polka-overlay"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-75">
+    <svg class="absolute top-20 left-5 w-9 h-9 float-slow text-[#FFB3D9]" viewBox="0 0 40 40" fill="currentColor">
+      <path d="M20 2 L24 14 L37 16 L27 24 L30 37 L20 30 L10 37 L13 24 L3 16 L16 14 Z"/>
+    </svg>
+    <svg class="absolute top-32 right-8 w-12 h-12 float-mascot text-[#C4B5FD]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M14 34c-5 0-8-3-8-7 0-3.5 2.5-6.5 6-7 1-5 5.5-9 11-9 6 0 11 4.5 11.5 10.5 3.5.5 6.5 3.5 6.5 7.5 0 4-3 5-7 5H14z" fill="rgba(255,255,255,0.78)"/>
+    </svg>
+    <svg class="absolute bottom-20 left-10 w-8 h-8 float-mascot text-[#7CC6FF]" viewBox="0 0 36 36" fill="currentColor">
+      <path d="M18 3l2.8 10.2L31 16l-10.2 2.8L18 29l-2.8-10.2L5 16l10.2-2.8z"/>
+    </svg>
+    <svg class="absolute bottom-16 right-12 w-10 h-10 float-slow text-[#FF9EC9]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 26V10l14-3v16"/>
+      <circle cx="10.5" cy="26" r="3.5" fill="currentColor"/>
+      <circle cx="24.5" cy="23" r="3.5" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- 真實座標 FLIP 飛行光碟專用層 -->
+  <div id="flying-cd-layer"></div>
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/65 backdrop-blur-md border-b-2 border-white/85 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <button id="btn-home-logo" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#FF92C2] via-[#FFD1E8] to-[#B5D8FF] border-2 border-white shadow-md flex items-center justify-center group-hover:rotate-12 transition-transform">
+          <div class="w-3.5 h-3.5 rounded-full bg-white border border-[#E5B8D8]"></div>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-[#4A3B52] flex items-center gap-1">
+            15秒猜歌王 <span class="text-sm">✨</span>
+          </h1>
+          <p class="text-[11px] font-bold text-[#8E769B] -mt-0.5">Y2K 夢幻無廣告 CD 猜歌派對</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="online-status-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-white/90 border border-[#EAD8F5] text-[#6E597A] shadow-sm">
+          <span id="online-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+          <span id="online-status-text">連線檢查中</span>
+        </span>
+        <button id="btn-open-settings" class="jelly-btn bg-gradient-to-b from-[#FFFFFF] to-[#F6ECFF] text-[#5B4568] px-3.5 py-1.5 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span>API / 設定</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-6">
+
+    <!-- ==================== 畫面 1：夢幻首頁（左：半圓弧形 CD 轉盤 / 右：Y2K 透明壓克力播放器） ==================== -->
+    <section id="view-home" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- 左欄：半圓弧形 CD 轉盤選單 + 漂浮雲朵麻糬小精靈 -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="dreamy-card p-4 sm:p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-2 relative z-20">
+              <span class="text-xs font-black px-3 py-1 rounded-full bg-[#FFE4F2] text-[#D64B8A] border border-white shadow-sm">
+                💿 滑動挑選 14 張主題 CD
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-wheel-prev" class="hw-btn w-8 h-8 text-xs font-black text-[#5A4266] flex items-center justify-center" title="上一張 CD">▲</button>
+                <button id="btn-wheel-next" class="hw-btn w-8 h-8 text-xs font-black text-[#5A4266] flex items-center justify-center" title="下一張 CD">▼</button>
+              </div>
+            </div>
+
+            <!-- 半圓弧形 CD 轉盤軌道 -->
+            <div id="cd-wheel-stage" class="cd-wheel-stage rounded-2xl bg-gradient-to-br from-white/55 via-[#FFF6FB]/50 to-[#F3EEFF]/55 border-2 border-white/80">
+              <!-- 左側漂浮雲朵麻糬小精靈 + 對話氣泡 -->
+              <div class="absolute left-3 top-1/2 -translate-y-1/2 z-20 pointer-events-none flex flex-col items-start gap-2 max-w-[148px]">
+                <div class="bg-white/95 border-2 border-[#F5D6EC] rounded-2xl rounded-bl-sm px-3 py-2 shadow-sm">
+                  <p id="home-mascot-speech" class="text-[11px] font-bold text-[#5A4266] leading-snug">
+                    Ready to spin ✨ 滑動或點選一張 CD 滑進播放器吧！
+                  </p>
+                </div>
+                <div class="float-mascot ml-2">
+                  <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 80 80">
+                    <defs>
+                      <radialGradient id="mochiGrad" cx="40%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="65%" stop-color="#FFEAF6"/>
+                        <stop offset="100%" stop-color="#E7D8FF"/>
+                      </radialGradient>
+                    </defs>
+                    <path d="M16 52 C10 46, 12 32, 22 28 C24 18, 36 14, 46 18 C56 14, 66 22, 66 32 C72 38, 70 50, 62 56 C54 62, 24 62, 16 52 Z" fill="url(#mochiGrad)" stroke="#FFFFFF" stroke-width="3"/>
+                    <ellipse cx="27" cy="43" rx="5" ry="3" fill="#FF9EC9" opacity="0.65"/>
+                    <ellipse cx="53" cy="43" rx="5" ry="3" fill="#FF9EC9" opacity="0.65"/>
+                    <circle cx="32" cy="38" r="2.6" fill="#5A4266"/>
+                    <circle cx="48" cy="38" r="2.6" fill="#5A4266"/>
+                    <path d="M37 42 Q40 46 43 42" fill="none" stroke="#5A4266" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M40 5 L42 10 L47 11 L43 14 L44 19 L40 16 L36 19 L37 14 L33 11 L38 10 Z" fill="#FFE066" stroke="#FFFFFF" stroke-width="1"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] font-black text-[#8E769B] bg-white/80 px-2.5 py-0.5 rounded-full border border-white">
+                  ↕ 滾輪 / 拖曳旋轉
+                </span>
+              </div>
+
+              <!-- 14 張實體手繪 CD 軌道容器 -->
+              <div id="cd-wheel-items" class="absolute inset-0"></div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-[11px] font-bold text-[#7C6888]">
+              <span id="wheel-index-indicator">CD 1 / 14</span>
+              <button id="btn-reset-history-home" class="hover:text-[#FF5C9E] underline">重置今日出題紀錄</button>
+            </div>
+          </div>
+
+          <!-- 計分與規則貼紙 -->
+          <div class="dreamy-card px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#6E597A]">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#7CC6FF] border border-white shadow-sm"></span> 歌手 +1 分</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#FF7EB6] border border-white shadow-sm"></span> 歌名 +3 分</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#6CE5C2] border border-white shadow-sm"></span> 當日不重複出題</span>
+          </div>
+        </div>
+
+        <!-- 右欄：方形 Y2K 透明壓克力 CD 播放器 + 遊玩模式 -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 透明壓克力 CD 播放器 -->
+          <div class="acrylic-player p-5 sm:p-6">
+            <!-- 角落手繪星星與雲朵貼紙 -->
+            <span class="absolute -top-3.5 -left-2.5 text-2xl rotate-[-14deg] pointer-events-none select-none drop-shadow">⭐</span>
+            <span class="absolute -top-3 -right-2 text-2xl rotate-[14deg] pointer-events-none select-none drop-shadow">🎀</span>
+            <span class="absolute -bottom-3 -right-2 text-2xl pointer-events-none select-none drop-shadow">☁️</span>
+
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <!-- 光碟托盤與主軸 -->
+              <div class="acrylic-tray w-56 h-56 shrink-0 flex items-center justify-center p-3">
+                <div id="home-cd-stage" class="w-full h-full flex items-center justify-center">
+                  <div id="home-active-cd" class="cd-disc cd-spinning w-48 h-48">
+                    <!-- JS 注入目前播放中的手繪 CD -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側 LCD 螢幕與來源設定 -->
+              <div class="flex-1 w-full space-y-3.5">
+                <div class="lcd-screen px-3.5 py-2.5">
+                  <div class="flex items-center justify-between text-[11px] font-bold opacity-85">
+                    <span id="home-lcd-tag">● READY TO SPIN</span>
+                    <span class="font-lcd text-base leading-none">NO ADS 15s</span>
+                  </div>
+                  <div id="home-lcd-title" class="text-base sm:text-lg font-black truncate mt-0.5">
+                    1990 年代華語金曲
+                  </div>
+                  <div id="home-lcd-sub" class="text-[11px] font-bold opacity-80 mt-0.5">
+                    100+ 首題庫・今日已出 0 首
+                  </div>
+                  <div id="home-lcd-progress-wrap" class="hidden mt-1.5 w-full h-2 bg-[#C2DEC0] rounded-full overflow-hidden border border-[#9BB899]">
+                    <div id="home-lcd-progress-bar" class="h-full bg-[#4B7B58] transition-all duration-150" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- 復古立體果凍控制鈕列 -->
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button id="btn-deck-prev" class="hw-btn px-3 py-1.5 text-xs font-black text-[#5A4266]" title="上一張 CD">⏮</button>
+                    <button id="btn-deck-spin" class="hw-btn px-3.5 py-1.5 text-xs font-black text-[#D64B8A]" title="暫停/旋轉光碟">⏯ 旋轉</button>
+                    <button id="btn-deck-next" class="hw-btn px-3 py-1.5 text-xs font-black text-[#5A4266]" title="下一張 CD">⏭</button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-black text-[#6E597A]">題數：</span>
+                    <button data-qcount="10" class="qcount-btn sewing-btn w-10 h-8 text-[11px] font-black bg-[#FFE57F] text-[#5A4266]">10</button>
+                    <button data-qcount="15" class="qcount-btn sewing-btn w-10 h-8 text-[11px] font-black bg-white text-[#6E597A]">15</button>
+                    <button data-qcount="20" class="qcount-btn sewing-btn w-10 h-8 text-[11px] font-black bg-white text-[#6E597A]">20</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Y2K 空白專輯包裝（DIY 自訂關鍵字 / YouTube 清單） -->
+          <div id="diy-sleeve-trigger" class="diy-sleeve-wrap pr-12 sm:pr-16" role="button" tabindex="0" aria-label="開啟 DIY 自訂專輯">
+            <!-- 右側露出的銀白全息空白 CD-R -->
+            <div class="diy-peek-cd flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full bg-white/95 border-2 border-[#E9D5FF] shadow-inner"></div>
+            </div>
+            <!-- 韓系手繪專輯紙質封套 -->
+            <div class="diy-album-sleeve p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 text-[10px] font-black rounded-full bg-[#FFE4F2] text-[#D64B8A] border border-white shadow-sm">
+                    ✨ DIY 自訂專輯
+                  </span>
+                  <span id="diy-sleeve-status-badge" class="px-2.5 py-0.5 text-[10px] font-black rounded-full bg-[#EEF6FF] text-[#3B73B9] border border-white">
+                    空白 CD-R 待燒錄
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-[#4A3B52] leading-tight">
+                  找不到想玩的歌單？自己燒一張！💿
+                </h3>
+                <p class="text-xs font-bold text-[#7C6888]">
+                  點此抽出空白 CD → 輸入「搜尋關鍵字」或貼上「YouTube 播放清單」
+                </p>
+              </div>
+              <div class="shrink-0 hidden sm:flex flex-col items-center justify-center w-12 h-12 rounded-2xl bg-white/90 border-2 border-[#F5D6EC] text-[#D64B8A] font-black text-xs shadow-sm">
+                <span class="text-lg leading-none">👉</span>
+                <span class="text-[10px] mt-0.5">抽出</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 雙遊玩模式選擇卡 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 實體聚會模式 -->
+            <div class="dreamy-card p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 text-[11px] font-black rounded-full bg-[#D7FAF0] text-[#178266] border border-white">免設定開箱即玩</span>
+                  <span class="text-lg">🛋️</span>
+                </div>
+                <h3 class="text-lg font-black text-[#4A3B52]">實體聚會模式</h3>
+                <p class="text-xs font-medium text-[#7C6888] mt-1 leading-relaxed">
+                  朋友現場搶答，主控者播歌揭曉後直接按可愛果凍鈕扣給分！
+                </p>
+              </div>
+              <button id="btn-open-local-modal" class="jelly-btn w-full py-3 bg-gradient-to-b from-[#7CF0CE] to-[#4ED9B1] text-[#1F5445] text-sm">
+                設定玩家・開始聚會 ✨
+              </button>
+            </div>
+
+            <!-- 線上多人房間 -->
+            <div class="dreamy-card p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 text-[11px] font-black rounded-full bg-[#FFE4F2] text-[#D64B8A] border border-white">即時同步 / 支援模擬</span>
+                  <span class="text-lg">🎧</span>
+                </div>
+                <h3 class="text-lg font-black text-[#4A3B52]">線上多人房間</h3>
+                <p class="text-xs font-medium text-[#7C6888] mt-1 leading-relaxed">
+                  雙欄位獨立計時送出，主持人也一起猜，時間到並排批改！
+                </p>
+              </div>
+              <div class="space-y-2">
+                <button id="btn-open-online-create-modal" class="jelly-btn w-full py-2.5 bg-gradient-to-b from-[#FF92C2] to-[#FF6FA8] text-white text-sm">
+                  建立房間（當主持人）
+                </button>
+                <div class="flex gap-1.5">
+                  <input id="input-quick-room-code" type="text" maxlength="6" placeholder="輸入 6 碼房號" class="dreamy-input flex-1 px-3 py-1.5 text-xs font-mono uppercase font-bold min-w-0" />
+                  <button id="btn-go-online-join" class="jelly-btn px-3.5 py-1.5 bg-gradient-to-b from-[#8CCBFF] to-[#5EAFFF] text-white text-xs shrink-0">
+                    加入
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 2：實體聚會遊玩介面 ==================== -->
+    <section id="view-local-game" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="px-3.5 py-1 text-xs font-black rounded-full bg-[#D7FAF0] text-[#178266] border-2 border-white shadow-sm">🛋️ 實體聚會</span>
+          <span id="local-progress-badge" class="text-xs sm:text-sm font-black px-3.5 py-1 bg-white/90 border-2 border-white rounded-full shadow-sm text-[#5A4266]">第 1 / 10 題</span>
+        </div>
+        <button id="btn-local-quit" class="jelly-btn bg-white text-[#6E597A] px-4 py-1.5 text-xs">結束這局</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="acrylic-player p-5 sm:p-6 space-y-5">
+            <span class="absolute -top-3 -left-2 text-2xl rotate-[-12deg] pointer-events-none">🎀</span>
+            <span class="absolute -top-3 -right-2 text-2xl rotate-[14deg] pointer-events-none">✨</span>
+
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <div class="acrylic-tray w-52 h-52 sm:w-56 sm:h-56 shrink-0 flex items-center justify-center p-3 overflow-hidden">
+                <div id="local-cd-stage" class="w-full h-full flex items-center justify-center">
+                  <div id="local-active-cd" class="cd-disc cd-paused w-44 h-44 sm:w-48 sm:h-48"></div>
+                </div>
+              </div>
+
+              <div class="flex-1 w-full space-y-3">
+                <div class="lcd-screen px-4 py-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span id="local-lcd-status">● READY TO SPIN</span>
+                    <span class="font-lcd text-lg leading-none"><span id="local-time-current">00.0</span>s / 15.0s</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#C2DEC0] rounded-full overflow-hidden border border-[#9BB899]">
+                    <div id="local-progress-bar" class="h-full bg-[#4B7B58] transition-all duration-100" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div id="local-mystery-box" class="dashed-pastel bg-white/75 p-4 text-center space-y-1">
+                  <div class="text-lg font-black text-[#5A4266]">猜猜這是哪一首歌？ 🎵</div>
+                  <p class="text-xs font-bold text-[#8E769B]">按下播放鍵聆聽 15 秒無廣告精華片段</p>
+                </div>
+
+                <div id="local-reveal-box" class="hidden rounded-2xl bg-gradient-to-r from-[#FFF0F7] to-[#F3ECFF] border-2 border-white shadow-md p-3.5 flex items-center gap-3.5">
+                  <img id="local-reveal-cover" src="" alt="專輯封面" class="w-16 h-16 rounded-xl border-2 border-white shadow object-cover bg-white shrink-0" />
+                  <div class="min-w-0">
+                    <span class="inline-block px-2 py-0.5 bg-[#FF7EB6] text-white text-[10px] font-black rounded-full mb-1">正確答案 ✨</span>
+                    <h3 id="local-reveal-title" class="text-lg font-black text-[#4A3B52] leading-tight break-words">歌名</h3>
+                    <p id="local-reveal-artist" class="text-xs font-bold text-[#7C6888] mt-0.5">歌手</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t-2 border-white/70">
+              <div class="flex items-center gap-2">
+                <button id="btn-local-play" class="jelly-btn px-5 py-2.5 bg-gradient-to-b from-[#FF92C2] to-[#FF6FA8] text-white text-sm flex items-center gap-1.5">
+                  <span>▶</span> 播放 15 秒
+                </button>
+                <button id="btn-local-replay" class="hw-btn px-3.5 py-2.5 text-xs font-black text-[#5A4266]">↻ 重播</button>
+                <button id="btn-local-mute" class="hw-btn px-3 py-2.5 text-xs font-black text-[#5A4266]">🔊</button>
+              </div>
+              <button id="btn-local-reveal" class="jelly-btn px-5 py-2.5 bg-gradient-to-b from-[#B58BFF] to-[#986BFF] text-white text-sm">
+                ✨ 揭曉答案
+              </button>
+            </div>
+          </div>
+
+          <!-- 實體模式給分鈕扣區 -->
+          <div id="local-scoring-box" class="hidden dreamy-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-black text-base text-[#4A3B52]">🏆 本題給分（點擊得獎玩家鈕扣）</h4>
+              <span class="text-[11px] font-bold text-[#8E769B]">可複選或點全對</span>
+            </div>
+            <div id="local-scoring-players" class="space-y-2.5"></div>
+            <button id="btn-local-next" class="jelly-btn w-full py-3.5 bg-gradient-to-b from-[#7CF0CE] to-[#4ED9B1] text-[#1F5445] text-base">
+              確認給分，換下一張 CD →
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="dreamy-card p-5 space-y-3">
+            <h3 class="text-base font-black text-[#4A3B52] flex items-center justify-between">
+              <span>✨ 即時記分板</span>
+              <span class="text-[11px] font-bold text-[#8E769B]">歌手+1 / 歌名+3</span>
+            </h3>
+            <div id="local-scoreboard" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：線上多人房間（大廳 + 作答 + 並排批改） ==================== -->
+    <section id="view-online-room" class="hidden space-y-5">
+      <div class="dreamy-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="online-mode-tag" class="px-3 py-1 text-xs font-black rounded-full bg-[#FFE4F2] text-[#D64B8A] border border-white">🎧 線上房間</span>
+          <div class="flex items-center gap-1.5 bg-[#FFF6D6] border-2 border-white rounded-full px-3.5 py-1 shadow-sm">
+            <span class="text-xs font-bold text-[#856015]">房號</span>
+            <span id="online-room-code-display" class="font-mono font-black text-sm tracking-widest text-[#4A3B52]">------</span>
+          </div>
+          <span id="online-round-badge" class="text-xs font-black px-3 py-1 bg-white/90 border border-[#EAD8F5] rounded-full text-[#6E597A]">等待開局</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-copy-invite" class="jelly-btn bg-gradient-to-b from-[#8CCBFF] to-[#5EAFFF] text-white px-3.5 py-1.5 text-xs">複製邀請連結</button>
+          <button id="btn-online-leave" class="jelly-btn bg-white text-[#6E597A] px-3.5 py-1.5 text-xs">離開房間</button>
+        </div>
+      </div>
+
+      <!-- 線上狀態 A：大廳 -->
+      <div id="online-phase-lobby" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-7 dreamy-card p-6 space-y-4">
+          <h3 class="text-xl font-black text-[#4A3B52]">等待好友進房中... ✨</h3>
+          <p class="text-xs sm:text-sm font-medium text-[#7C6888]">
+            把房號或邀請連結傳給朋友，大家都進來後，由主持人按下開始！
+          </p>
+          <div class="dashed-pastel bg-white/75 p-4 text-sm space-y-1.5 font-bold text-[#5A4266]">
+            <div>💿 主題題庫：<span id="lobby-playlist-name" class="text-[#D64B8A]">-</span></div>
+            <div>🎵 本局題數：<span id="lobby-total-questions">-</span> 題</div>
+            <div>🎀 我的身分：<span id="lobby-my-role" class="text-[#734CC2]">-</span></div>
+          </div>
+          <div id="lobby-host-controls" class="hidden pt-1">
+            <button id="btn-online-start-game" class="jelly-btn w-full py-3.5 bg-gradient-to-b from-[#7CF0CE] to-[#4ED9B1] text-[#1F5445] text-base">
+              全員到齊，放入第一張 CD！
+            </button>
+          </div>
+          <div id="lobby-guest-wait" class="hidden p-3 text-center text-sm font-bold text-[#8E769B] dashed-pastel">
+            等待主持人按下開始遊戲...
+          </div>
+        </div>
+        <div class="md:col-span-5 dreamy-card p-6">
+          <h4 class="font-black text-base mb-3 flex items-center justify-between text-[#4A3B52]">
+            <span>房內玩家</span>
+            <span id="lobby-player-count" class="text-xs px-2.5 py-0.5 bg-[#FFE57F] rounded-full border border-white">0 人</span>
+          </h4>
+          <div id="lobby-players-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 線上狀態 B：作答階段（主持人同玩、隱藏正解） -->
+      <div id="online-phase-playing" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="acrylic-player p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <div class="acrylic-tray w-44 h-44 sm:w-48 sm:h-48 shrink-0 flex items-center justify-center p-2.5 overflow-hidden">
+                <div id="online-cd-stage" class="w-full h-full flex items-center justify-center">
+                  <div id="online-active-cd" class="cd-disc cd-paused w-36 h-36 sm:w-40 sm:h-40"></div>
+                </div>
+              </div>
+
+              <div class="flex-1 w-full space-y-3">
+                <div class="lcd-screen px-4 py-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span>● SPINNING NOW</span>
+                    <span class="font-lcd text-lg leading-none"><span id="online-time-current">00.0</span>s / 15.0s</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#C2DEC0] rounded-full overflow-hidden border border-[#9BB899]">
+                    <div id="online-progress-bar" class="h-full bg-[#4B7B58] transition-all duration-100" style="width: 0%"></div>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-[#5A4266]">
+                  ✨ 聆聽 15 秒片段！歌手與歌名可以分開搶先送出，系統會精確記錄耗時！
+                </p>
+                <button id="btn-online-manual-play" class="hidden jelly-btn bg-[#FFE57F] text-[#5A4266] px-4 py-1.5 text-xs">
+                  🔊 點此播放聲音（瀏覽器阻擋自動播放時）
+                </button>
+              </div>
+            </div>
+
+            <!-- 雙欄位獨立送出計時 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div class="p-3.5 rounded-2xl bg-[#EEF6FF]/90 border-2 border-white shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-black text-[#3B73B9]">🎤 歌手 (+1 分)</label>
+                  <span id="my-artist-time-badge" class="hidden font-mono text-[11px] font-bold px-2 py-0.5 bg-[#5EAFFF] text-white rounded-full"></span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="input-online-artist" type="text" placeholder="輸入歌手名稱" class="dreamy-input flex-1 px-3 py-2 text-sm font-bold min-w-0" />
+                  <button id="btn-submit-artist" class="jelly-btn px-3.5 py-2 bg-gradient-to-b from-[#8CCBFF] to-[#5EAFFF] text-white text-xs shrink-0">送出</button>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[#FFF0F7]/90 border-2 border-white shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-black text-[#D64B8A]">🎵 歌名 (+3 分)</label>
+                  <span id="my-title-time-badge" class="hidden font-mono text-[11px] font-bold px-2 py-0.5 bg-[#FF6FA8] text-white rounded-full"></span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="input-online-title" type="text" placeholder="輸入歌名" class="dreamy-input flex-1 px-3 py-2 text-sm font-bold min-w-0" />
+                  <button id="btn-submit-title" class="jelly-btn px-3.5 py-2 bg-gradient-to-b from-[#FF92C2] to-[#FF6FA8] text-white text-xs shrink-0">送出</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="online-host-playing-bar" class="hidden pt-2 border-t-2 border-white/70 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#7C6888]">主持人控制：15 秒結束或大家答完即可揭曉批改</span>
+              <button id="btn-online-go-review" class="jelly-btn bg-gradient-to-b from-[#B58BFF] to-[#986BFF] text-white px-4 py-2 text-xs sm:text-sm">
+                結束作答・揭曉並批改 →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 dreamy-card p-5">
+          <h4 class="font-black text-base mb-3 text-[#4A3B52]">玩家作答狀態</h4>
+          <div id="online-playing-players" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 線上狀態 C：揭曉與主持人並排批改 -->
+      <div id="online-phase-review" class="hidden space-y-5">
+        <div class="dreamy-card p-5 bg-gradient-to-r from-[#FFF0F7] via-[#FFFFFF] to-[#EEF6FF] flex flex-col sm:flex-row items-center gap-4">
+          <img id="online-review-cover" src="" alt="封面" class="w-24 h-24 rounded-2xl border-2 border-white shadow-md object-cover bg-white shrink-0" />
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-0.5 bg-[#FF7EB6] text-white text-[11px] font-black rounded-full mb-1">本題正解 ✨</span>
+            <h3 id="online-review-title" class="text-2xl font-black text-[#4A3B52]">歌名</h3>
+            <p id="online-review-artist" class="text-base font-bold text-[#7C6888]">歌手</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="dreamy-card p-5 space-y-3">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-[#D8E9FA] pb-2">
+              <h4 class="font-black text-base text-[#3B73B9]">🎤 歌手速度榜（快 → 慢）</h4>
+              <span class="text-xs font-black px-2.5 py-0.5 bg-[#EEF6FF] text-[#3B73B9] rounded-full">+1 分</span>
+            </div>
+            <p class="text-xs font-bold text-[#8E769B]">由主持人點選最快答對歌手的玩家</p>
+            <div id="review-artist-list" class="space-y-2"></div>
+          </div>
+
+          <div class="dreamy-card p-5 space-y-3">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-[#FAD8EA] pb-2">
+              <h4 class="font-black text-base text-[#D64B8A]">🎵 歌名速度榜（快 → 慢）</h4>
+              <span class="text-xs font-black px-2.5 py-0.5 bg-[#FFF0F7] text-[#D64B8A] rounded-full">+3 分</span>
+            </div>
+            <p class="text-xs font-bold text-[#8E769B]">由主持人點選最快答對歌名的玩家</p>
+            <div id="review-title-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="online-host-review-bar" class="hidden flex justify-end">
+          <button id="btn-online-next-question" class="jelly-btn w-full sm:w-auto px-8 py-3.5 bg-gradient-to-b from-[#7CF0CE] to-[#4ED9B1] text-[#1F5445] text-base">
+            確認給分，換下一張 CD →
+          </button>
+        </div>
+        <div id="online-guest-review-wait" class="hidden text-center text-sm font-bold text-[#7C6888] p-3.5 dreamy-card">
+          等待主持人批改並進入下一題...
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 4：最終頒獎結算 ==================== -->
+    <section id="view-summary" class="hidden space-y-6 max-w-2xl mx-auto">
+      <div class="dreamy-card p-7 text-center space-y-2 bg-gradient-to-b from-[#FFF5FB] to-[#FFFFFF]">
+        <div class="text-4xl">👑✨</div>
+        <h2 class="text-3xl font-black text-[#4A3B52]">最終猜歌王結算！</h2>
+        <p id="summary-subtitle" class="text-sm font-bold text-[#8E769B]">恭喜本回合的冠軍</p>
+      </div>
+      <div class="dreamy-card p-6">
+        <div id="summary-ranking-list" class="space-y-3"></div>
+      </div>
+      <div class="flex justify-center">
+        <button id="btn-summary-home" class="jelly-btn px-8 py-3.5 bg-gradient-to-b from-[#FF92C2] to-[#FF6FA8] text-white text-base">
+          回到 CD 工作室再玩一局 ✨
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 隱藏的原生 Audio 元件 -->
+  <audio id="game-audio" preload="auto" crossorigin="anonymous"></audio>
+
+  <!-- ==================== Modal：Y2K 滑出式空白 CD-R 自訂輸入介面 ==================== -->
+  <div id="modal-diy-cd" class="hidden fixed inset-0 z-50 bg-[#3B2C45]/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative flex flex-col items-center">
+      <!-- 收回封套按鈕 -->
+      <button id="btn-close-diy-cd" type="button" class="jelly-btn mb-3 px-4 py-1.5 bg-white text-[#5A4266] text-xs flex items-center gap-1.5">
+        <span>✕</span> 收回專輯封套
+      </button>
+
+      <!-- 滑出放大的空白 CD-R 互動光碟 -->
+      <div class="diy-expanded-cd flex flex-col items-center justify-center px-7 sm:px-9 text-center">
+        <!-- 光碟上方弧區：模式切換小鈕扣 -->
+        <div class="space-y-1.5 mb-3">
+          <div class="text-[11px] font-black tracking-widest text-[#8E769B] uppercase">DIY BLANK CD-R ✨</div>
+          <div class="flex items-center justify-center gap-2">
+            <button type="button" data-diy-mode="keyword" class="diy-mode-btn sewing-btn px-3.5 py-1.5 text-xs font-black bg-[#FFE57F] text-[#5A4266]">
+              🔍 搜尋關鍵字
+            </button>
+            <button type="button" data-diy-mode="youtube" class="diy-mode-btn sewing-btn px-3.5 py-1.5 text-xs font-black bg-white text-[#6E597A]">
+              📺 YouTube 清單
+            </button>
+          </div>
+        </div>
+
+        <!-- 光碟正中央：高質感輸入欄位區 -->
+        <div class="w-full max-w-[270px] space-y-2.5">
+          <!-- 關鍵字輸入模式 -->
+          <div id="diy-keyword-panel" class="space-y-2">
+            <input id="input-keyword" type="text" placeholder="輸入歌手、年代或主題..." class="dreamy-input w-full px-4 py-2.5 text-sm font-bold text-center shadow-sm" />
+            <div class="flex flex-wrap justify-center gap-1.5">
+              <button type="button" class="keyword-chip px-2.5 py-0.5 text-[11px] font-bold bg-[#FFF0F7] text-[#C84B87] border border-[#FBCFE8] rounded-full hover:bg-[#FFE0F0]">1990 金曲</button>
+              <button type="button" class="keyword-chip px-2.5 py-0.5 text-[11px] font-bold bg-[#EEF6FF] text-[#3B73B9] border border-[#BFDBFE] rounded-full hover:bg-[#DBEAFE]">周杰倫</button>
+              <button type="button" class="keyword-chip px-2.5 py-0.5 text-[11px] font-bold bg-[#F3EDFF] text-[#734CC2] border border-[#DDD6FE] rounded-full hover:bg-[#E9D5FF]">動漫神曲</button>
+              <button type="button" class="keyword-chip px-2.5 py-0.5 text-[11px] font-bold bg-[#ECFEF8] text-[#1E8E72] border border-[#A7F3D0] rounded-full hover:bg-[#D1FAE5]">告五人</button>
+            </div>
+          </div>
+
+          <!-- YouTube 清單輸入模式 -->
+          <div id="diy-youtube-panel" class="hidden space-y-2">
+            <input id="input-yt-url" type="url" placeholder="貼上公開 YouTube 播放清單連結" class="dreamy-input w-full px-3.5 py-2.5 text-xs font-mono text-center shadow-sm" />
+            <div id="yt-key-warning" class="px-3 py-1 rounded-full bg-[#FFF6D6] border border-[#FDE08A] text-[11px] font-bold text-[#856015] flex items-center justify-center gap-2">
+              <span>需先填 YT API Key</span>
+              <button type="button" id="btn-open-settings-from-yt" class="underline text-[#D64B8A]">去設定</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 光碟下方弧區：燒錄並放入播放器果凍按鈕 -->
+        <div class="mt-4">
+          <button id="btn-diy-burn" type="button" class="jelly-btn px-6 py-2.5 bg-gradient-to-b from-[#FF92C2] to-[#FF6FA8] text-white text-sm">
+            💿 燒錄並放入播放器
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal：實體聚會玩家名單 ==================== -->
+  <div id="modal-local-setup" class="hidden fixed inset-0 z-50 bg-[#3B2C45]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dreamy-card bg-white max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-[#4A3B52]">🛋️ 聚會玩家名單</h3>
+        <button id="btn-close-local-modal" class="text-lg font-black text-[#8E769B] px-2">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="input-new-player" type="text" maxlength="12" placeholder="輸入玩家暱稱" class="dreamy-input flex-1 px-3.5 py-2 text-sm font-bold" />
+        <button id="btn-add-player" class="jelly-btn px-4 py-2 bg-gradient-to-b from-[#8CCBFF] to-[#5EAFFF] text-white text-sm">新增</button>
+      </div>
+      <div id="local-players-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      <button id="btn-confirm-start-local" class="jelly-btn w-full py-3 bg-gradient-to-b from-[#7CF0CE] to-[#4ED9B1] text-[#1F5445] text-base">
+        載入 CD 題庫，開始聚會！
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal：建立線上房間 ==================== -->
+  <div id="modal-online-create" class="hidden fixed inset-0 z-50 bg-[#3B2C45]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dreamy-card bg-white max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-[#4A3B52]">🎧 建立線上房間</h3>
+        <button id="btn-close-create-modal" class="text-lg font-black text-[#8E769B] px-2">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#7C6888] mb-1.5">你的主持人暱稱（你也會一起猜歌！）</label>
+        <input id="input-host-name" type="text" maxlength="12" placeholder="例如：派對 DJ" class="dreamy-input w-full px-4 py-2.5 text-sm font-bold" />
+      </div>
+      <div class="space-y-2">
+        <button id="btn-confirm-create-online" class="jelly-btn w-full py-3 bg-gradient-to-b from-[#FF92C2] to-[#FF6FA8] text-white text-sm">
+          建立真實連線房間 ✨
+        </button>
+        <button id="btn-confirm-create-sim" class="jelly-btn w-full py-2.5 bg-gradient-to-b from-[#FFE57F] to-[#FFD24C] text-[#5A4266] text-xs">
+          🧪 本機模擬預覽（免 Firebase，含 AI 虛擬對手測試）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal：加入線上房間 ==================== -->
+  <div id="modal-join" class="hidden fixed inset-0 z-50 bg-[#3B2C45]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dreamy-card bg-white max-w-md w-full p-6 space-y-4">
+      <h3 class="text-xl font-black text-[#4A3B52]">加入線上房間</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#7C6888] mb-1">房間代碼</label>
+          <input id="modal-join-code" type="text" maxlength="6" class="dreamy-input w-full px-3.5 py-2.5 font-mono uppercase font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#7C6888] mb-1">你的暱稱</label>
+          <input id="modal-join-name" type="text" maxlength="12" placeholder="輸入暱稱" class="dreamy-input w-full px-3.5 py-2.5 font-bold" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-modal-join-cancel" class="jelly-btn bg-white text-[#6E597A] px-4 py-2 text-sm">取消</button>
+        <button id="btn-modal-join-confirm" class="jelly-btn bg-gradient-to-b from-[#8CCBFF] to-[#5EAFFF] text-white px-5 py-2 text-sm">進入房間</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal：API 與 Firebase 設定 ==================== -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-[#3B2C45]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dreamy-card bg-white max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-[#4A3B52]">⚙️ API 與 Firebase 設定</h3>
+        <button id="btn-close-settings" class="text-lg font-black text-[#8E769B] px-2">✕</button>
+      </div>
+      <p class="text-xs text-[#7C6888] leading-relaxed">
+        部署到自己的 <strong>GitHub Pages</strong> 時，可在此填入自己的 API Key 與 Firebase Config（僅儲存在本機瀏覽器）。實體聚會、14 大主題 CD、關鍵字出題與本機模擬預覽<strong>免填寫即可直接遊玩</strong>。
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-black text-[#5A4266] mb-1">YouTube Data API v3 Key（匯入 YT 播放清單用）</label>
+          <input id="input-setting-yt-key" type="password" placeholder="AIzaSy..." class="dreamy-input w-full px-3.5 py-2 text-xs font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-black text-[#5A4266] mb-1">自訂 Firebase Config JSON（線上多人連線用）</label>
+          <textarea id="input-setting-fb-config" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="dreamy-input w-full px-3.5 py-2 text-xs font-mono"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end pt-1">
+        <button id="btn-settings-save" class="jelly-btn bg-gradient-to-b from-[#7CF0CE] to-[#4ED9B1] text-[#1F5445] px-6 py-2 text-sm">儲存並套用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Loading 遮罩 ==================== -->
+  <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-[#3B2C45]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dreamy-card bg-white p-6 max-w-sm w-full text-center space-y-3">
+      <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-tr from-[#FF92C2] via-[#FFE57F] to-[#8CCBFF] border-2 border-white shadow-md animate-spin flex items-center justify-center">
+        <div class="w-4 h-4 rounded-full bg-white"></div>
+      </div>
+      <p id="loading-text" class="font-black text-base text-[#4A3B52]">正在配對無廣告試聽 CD...</p>
+      <p id="loading-subtext" class="text-xs font-bold text-[#8E769B]">請稍候片刻 ✨</p>
+    </div>
+  </div>
+
+  <!-- Toast 提示區 -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== 核心邏輯（ESM） ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. 14 大內建主題 CD 歌單（每組獨一無二手繪視覺 + 12～16 組精選種子）
+    // =========================================================================
+    const PRESET_PLAYLISTS = [
+      {
+        id: "1990s_mandopop", name: "1990 年代華語金曲", shortLabel: "90s 華語",
+        bg: ["#FFD3E8", "#FFF0F7"], accent: "#D64B8A", motif: "bunny",
+        speech: "90 年代華語黃金時期！張學友、王菲、張惠妹、伍佰，前奏一下就能大合唱 ✨",
+        seeds: ["張學友", "王菲", "張惠妹", "伍佰", "劉德華", "張信哲", "任賢齊", "張宇", "林憶蓮", "莫文蔚", "周華健", "動力火車", "許美靜", "陶喆", "李宗盛", "林志炫"]
+      },
+      {
+        id: "2000s_mandopop", name: "2000 年代華語流行", shortLabel: "00s 流行",
+        bg: ["#D6FAEC", "#F3FFFA"], accent: "#178266", motif: "tape",
+        speech: "千禧年神仙打架！周杰倫、蔡依林、五月天、S.H.E、孫燕姿通通都在這張 CD 裡 💿",
+        seeds: ["周杰倫", "五月天", "蔡依林", "林俊傑", "孫燕姿", "S.H.E", "梁靜茹", "王力宏", "陳奕迅", "楊丞琳", "張韶涵", "蘇打綠", "光良", "F.I.R.", "潘瑋柏", "羅志祥"]
+      },
+      {
+        id: "2010s_mandopop", name: "2010 年代華語金曲", shortLabel: "10s 金曲",
+        bg: ["#E9D8FF", "#F8F2FF"], accent: "#734CC2", motif: "planet",
+        speech: "2010 年代必聽神曲！田馥甄、周興哲、鄧紫棋、李榮浩、林宥嘉陪你回憶青春 🪐",
+        seeds: ["田馥甄", "周興哲", "鄧紫棋", "李榮浩", "林宥嘉", "徐佳瑩", "韋禮安", "盧廣仲", "A-Lin", "薛之謙", "八三夭", "胡夏", "郁可唯", "陳芳語", "畢書盡", "謝和弦"]
+      },
+      {
+        id: "mandopop_ktv", name: "華語 KTV 必點", shortLabel: "KTV 必點",
+        bg: ["#FFF0B8", "#FFFBEA"], accent: "#B7791F", motif: "mic",
+        speech: "錢櫃好樂迪點播排行榜！高音飆起來、失戀情歌唱起來，這張絕對不冷場 🎤",
+        seeds: ["KTV必點", "張惠妹", "周杰倫", "五月天", "梁靜茹", "陳奕迅", "A-Lin", "戴愛玲", "動力火車", "信樂團", "彭佳慧", "周興哲", "林俊傑", "蔡健雅", "蕭敬騰", "李聖傑"]
+      },
+      {
+        id: "tw_idol_ost", name: "台灣偶像劇 OST", shortLabel: "台劇 OST",
+        bg: ["#FFD8EC", "#FFF5FA"], accent: "#E11D74", motif: "heart",
+        speech: "流星花園、惡作劇之吻、想見你、我可能不會愛你！一秒穿越回追劇的夜晚 💕",
+        seeds: ["流星花園", "惡作劇之吻", "想見你", "我可能不會愛你", "王子變青蛙", "命中注定我愛你", "下一站幸福", "終極一班", "犀利人妻", "敗犬女王", "薰衣草", "海豚灣戀人", "我的少女時代", "那些年"]
+      },
+      {
+        id: "gma_nominees", name: "金曲獎入圍名單", shortLabel: "金曲殿堂",
+        bg: ["#FDE68A", "#FEF9C3"], accent: "#92400E", motif: "star",
+        speech: "華語音樂最高殿堂！歷屆金曲歌王歌后與最佳樂團入圍佳作一次聽個夠 🏆",
+        seeds: ["蔡健雅", "徐佳瑩", "魏如萱", "艾怡良", "青峰", "陳奕迅", "林俊傑", "陶喆", "方大同", "蛋堡", "盧廣仲", "田馥甄", "孫盛希", "9m88", "黃宣", "MC HotDog"]
+      },
+      {
+        id: "tw_hiphop", name: "台灣饒舌", shortLabel: "台灣饒舌",
+        bg: ["#CFE8FF", "#EFF7FF"], accent: "#1D4ED8", motif: "bolt",
+        speech: "從大嘻哈時代到台饒經典！蛋堡、頑童、國蛋、熊仔、瘦子、高爾宣準備炸翻全場 🔥",
+        seeds: ["蛋堡", "頑童MJ116", "國蛋", "MC HotDog", "熊仔", "瘦子E.SO", "高爾宣", "ØZI", "婁峻碩", "呂士軒", "Gummy B", "阿跨面", "大支", "玖壹壹", "派偉俊"]
+      },
+      {
+        id: "tw_indie_band", name: "獨立樂團", shortLabel: "獨立樂團",
+        bg: ["#C9F7E4", "#EEFFF8"], accent: "#047857", motif: "note",
+        speech: "聽團仔集合！草東、告五人、落日飛車、美秀集團、茄子蛋、理想混蛋全都收錄 🎸",
+        seeds: ["草東沒有派對", "告五人", "落日飛車", "美秀集團", "茄子蛋", "滅火器", "理想混蛋", "麋先生", "康士坦的變化球", "溫蒂漫步", "怕胖團", "芒果醬", "傻子與白痴", "拍謝少年", "老王樂隊"]
+      },
+      {
+        id: "kpop_girl_groups", name: "K-pop 女團盲聽", shortLabel: "KPOP 女團",
+        bg: ["#FFC9E6", "#FFF0F8"], accent: "#DB2777", motif: "crown",
+        speech: "從二代傳奇到五代大勢女團！BLACKPINK、TWICE、NewJeans、aespa、IVE 你認得出幾首？ ✨",
+        seeds: ["BLACKPINK", "TWICE", "NewJeans", "aespa", "IVE", "(G)I-DLE", "LE SSERAFIM", "Red Velvet", "Girls' Generation", "2NE1", "ITZY", "MAMAMOO", "Wonder Girls", "T-ara", "KARA", "ILLIT"]
+      },
+      {
+        id: "kpop_boy_groups", name: "K-pop 男團熱門歌", shortLabel: "KPOP 男團",
+        bg: ["#D5ECFF", "#F0F8FF"], accent: "#2563EB", motif: "diamond",
+        speech: "BTS、SEVENTEEN、EXO、BIGBANG、Super Junior、Stray Kids！熱血刀群舞金曲連發 ⚡",
+        seeds: ["BTS", "SEVENTEEN", "EXO", "BIGBANG", "Super Junior", "Stray Kids", "NCT 127", "TOMORROW X TOGETHER", "SHINee", "ENHYPEN", "2PM", "WINNER", "iKON", "ATEEZ", "RIIZE"]
+      },
+      {
+        id: "kdrama_ost", name: "韓劇 OST", shortLabel: "韓劇 OST",
+        bg: ["#FFE6D4", "#FFF6EE"], accent: "#C2410C", motif: "ribbon",
+        speech: "鬼怪、愛的迫降、太陽的後裔、背著善宰跑、淚之女王！前奏一響畫面立刻浮現 🎬",
+        seeds: ["鬼怪 OST", "愛的迫降 OST", "太陽的後裔 OST", "梨泰院Class OST", "機智醫生生活 OST", "背著善宰跑 OST", "淚之女王 OST", "來自星星的你 OST", "德魯納酒店 OST", "二十五二十一 OST", "海岸村恰恰恰 OST", "社內相親 OST", "請回答1988 OST"]
+      },
+      {
+        id: "k_hiphop", name: "韓饒 (K-HipHop)", shortLabel: "K-HipHop",
+        bg: ["#E2D4FF", "#F5F0FF"], accent: "#6D28D9", motif: "spark",
+        speech: "Show Me The Money 級別的韓饒歌單！ZICO、Jay Park、Beenzino、Crush、DPR LIVE 🎧",
+        seeds: ["ZICO", "Beenzino", "Jay Park", "Crush", "DPR LIVE", "pH-1", "BIG Naughty", "Dynamic Duo", "Epik High", "Simon Dominic", "LOCO", "Giriboy", "BewhY", "Ash Island", "Dean"]
+      },
+      {
+        id: "jpop_hits", name: "日語流行金曲", shortLabel: "日語金曲",
+        bg: ["#FFDCE8", "#FFF5F9"], accent: "#BE185D", motif: "sakura",
+        speech: "YOASOBI、米津玄師、宇多田光、Official髭男dism、Ado、藤井風！動漫與日劇神曲都在這 🌸",
+        seeds: ["YOASOBI", "米津玄師", "Official髭男dism", "宇多田光", "Aimer", "Vaundy", "King Gnu", "Fujii Kaze", "Ado", "LiSA", "Mrs. GREEN APPLE", "ONE OK ROCK", "Aimyon", "RADWIMPS", "優里"]
+      },
+      {
+        id: "western_pop_classics", name: "西洋經典流行", shortLabel: "西洋經典",
+        bg: ["#D9F0FF", "#F3FAFF"], accent: "#0369A1", motif: "cloud",
+        speech: "全球破億點閱西洋神曲大集合！Taylor Swift、Bruno Mars、Ed Sheeran、Adele、Coldplay ☁️",
+        seeds: ["Taylor Swift", "Bruno Mars", "Ed Sheeran", "Adele", "The Weeknd", "Justin Bieber", "Maroon 5", "Lady Gaga", "Katy Perry", "Billie Eilish", "Dua Lipa", "Coldplay", "Imagine Dragons", "Charlie Puth", "Ariana Grande"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 手繪 Y2K 實體 CD 光碟 SVG 生成器（14 種獨一無二插畫 + 盲盒 + 封面）
+    // =========================================================================
+    function getMotifSvg(motif, accent) {
+      switch (motif) {
+        case "bunny":
+          return `<g stroke="${accent}" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <ellipse cx="42" cy="30" rx="5" ry="13" transform="rotate(-14 42 30)" fill="#FFF" fill-opacity="0.75"/>
+            <ellipse cx="58" cy="30" rx="5" ry="13" transform="rotate(14 58 30)" fill="#FFF" fill-opacity="0.75"/>
+            <circle cx="50" cy="48" r="14" fill="#FFF" fill-opacity="0.82"/>
+            <circle cx="45" cy="46" r="1.6" fill="${accent}"/><circle cx="55" cy="46" r="1.6" fill="${accent}"/>
+            <path d="M48 50 Q50 53 52 50"/>
+          </g>`;
+        case "tape":
+          return `<g stroke="${accent}" stroke-width="2.2" fill="#FFF" fill-opacity="0.8">
+            <rect x="28" y="20" width="44" height="24" rx="5"/>
+            <circle cx="40" cy="32" r="4" fill="none"/><circle cx="60" cy="32" r="4" fill="none"/>
+            <line x1="36" y1="40" x2="64" y2="40"/>
+          </g>`;
+        case "planet":
+          return `<g stroke="${accent}" stroke-width="2.2" fill="none">
+            <circle cx="50" cy="28" r="11" fill="#FFF" fill-opacity="0.8"/>
+            <ellipse cx="50" cy="28" rx="22" ry="6" transform="rotate(-18 50 28)"/>
+            <circle cx="26" cy="46" r="2.2" fill="${accent}"/><circle cx="76" cy="42" r="2.2" fill="${accent}"/>
+          </g>`;
+        case "mic":
+          return `<g stroke="${accent}" stroke-width="2.2" fill="#FFF" fill-opacity="0.82" stroke-linecap="round">
+            <circle cx="50" cy="24" r="9"/><path d="M45 32 L48 44 L52 44 L55 32"/>
+            <path d="M32 24 Q28 28 32 32" fill="none"/><path d="M68 24 Q72 28 68 32" fill="none"/>
+          </g>`;
+        case "heart":
+          return `<g fill="#FFF" fill-opacity="0.85" stroke="${accent}" stroke-width="2.2">
+            <path d="M50 38 C36 28, 34 16, 43 16 C47 16, 50 20, 50 22 C50 20, 53 16, 57 16 C66 16, 64 28, 50 38 Z"/>
+            <circle cx="30" cy="34" r="3"/><circle cx="70" cy="34" r="3"/>
+          </g>`;
+        case "star":
+          return `<g fill="#FFF" fill-opacity="0.88" stroke="${accent}" stroke-width="2">
+            <path d="M50 13 L54 23 L65 24 L56 31 L59 42 L50 36 L41 42 L44 31 L35 24 L46 23 Z"/>
+          </g>`;
+        case "bolt":
+          return `<g fill="#FFF" fill-opacity="0.88" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="53,13 38,31 49,31 45,45 62,26 51,26"/>
+          </g>`;
+        case "note":
+          return `<g fill="${accent}" stroke="${accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 38 V20 L62 16 V34" fill="none"/>
+            <circle cx="40" cy="38" r="4"/><circle cx="58" cy="34" r="4"/>
+          </g>`;
+        case "crown":
+          return `<g fill="#FFF" fill-opacity="0.88" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M32 36 L36 20 L45 28 L50 17 L55 28 L64 20 L68 36 Z"/>
+          </g>`;
+        case "diamond":
+          return `<g fill="#FFF" fill-opacity="0.88" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="50,14 66,26 50,42 34,26"/>
+            <line x1="34" y1="26" x2="66" y2="26"/>
+          </g>`;
+        case "ribbon":
+          return `<g fill="#FFF" fill-opacity="0.86" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M50 28 L34 19 L34 37 Z"/><path d="M50 28 L66 19 L66 37 Z"/><circle cx="50" cy="28" r="4"/>
+          </g>`;
+        case "spark":
+          return `<g fill="#FFF" fill-opacity="0.9" stroke="${accent}" stroke-width="2">
+            <path d="M50 13 L53 24 L64 27 L53 30 L50 41 L47 30 L36 27 L47 24 Z"/>
+            <circle cx="31" cy="20" r="2.2" fill="${accent}"/><circle cx="69" cy="36" r="2.2" fill="${accent}"/>
+          </g>`;
+        case "sakura":
+          return `<g fill="#FFF" fill-opacity="0.88" stroke="${accent}" stroke-width="1.8">
+            <circle cx="50" cy="20" r="6"/><circle cx="58" cy="26" r="6"/><circle cx="55" cy="35" r="6"/>
+            <circle cx="45" cy="35" r="6"/><circle cx="42" cy="26" r="6"/>
+            <circle cx="50" cy="28" r="3" fill="${accent}"/>
+          </g>`;
+        default:
+          return `<g fill="#FFF" fill-opacity="0.88" stroke="${accent}" stroke-width="2.2" stroke-linecap="round">
+            <path d="M36 36 C30 36, 28 31, 32 28 C33 22, 41 19, 47 22 C52 19, 60 22, 61 28 C66 29, 66 36, 60 36 Z"/>
+          </g>`;
+      }
+    }
+
+    function getPresetCdMarkup(preset) {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full block">
+          <defs>
+            <linearGradient id="g-${preset.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${preset.bg[0]}"/>
+              <stop offset="100%" stop-color="${preset.bg[1]}"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="49" fill="url(#g-${preset.id})"/>
+          <circle cx="50" cy="50" r="43" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85"/>
+          <circle cx="20" cy="52" r="2.2" fill="${preset.accent}" opacity="0.45"/>
+          <circle cx="80" cy="52" r="2.2" fill="${preset.accent}" opacity="0.45"/>
+          ${getMotifSvg(preset.motif, preset.accent)}
+          <rect x="14" y="68" width="72" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.88"/>
+          <text x="50" y="78" text-anchor="middle" font-size="8.2" font-weight="900" fill="${preset.accent}" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif">${preset.shortLabel}</text>
+        </svg>
+        <div class="cd-holo-sheen"></div>
+        <div class="cd-spindle-ring"></div>
+      `;
+    }
+
+    function getMysteryCdMarkup() {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full block">
+          <defs>
+            <linearGradient id="g-mystery" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE4F2"/>
+              <stop offset="50%" stop-color="#EFE6FF"/>
+              <stop offset="100%" stop-color="#E2FBF4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="49" fill="url(#g-mystery)"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="50" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#D64B8A">? ✨ ?</text>
+          <rect x="20" y="68" width="60" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.9"/>
+          <text x="50" y="78" text-anchor="middle" font-size="8.5" font-weight="900" fill="#5A4266">GUESS 15s</text>
+        </svg>
+        <div class="cd-holo-sheen"></div>
+        <div class="cd-spindle-ring"></div>
+      `;
+    }
+
+    function getCoverCdMarkup(coverUrl) {
+      const safe = coverUrl || "https://placehold.co/300x300/FFE4F2/5A4266?text=CD";
+      return `
+        <img src="${safe}" alt="CD Cover" class="w-full h-full object-cover block" />
+        <div class="cd-holo-sheen"></div>
+        <div class="cd-spindle-ring"></div>
+      `;
+    }
+
+    function getDiyCdMarkup(label, mode) {
+      const safeText = escapeHtml((label || "DIY 自訂").slice(0, 10));
+      const badge = mode === "youtube" ? "📺 YT MIX" : "🔍 DIY CD-R";
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full block">
+          <defs>
+            <linearGradient id="g-diy-cdr" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="48%" stop-color="#F5EEFF"/>
+              <stop offset="100%" stop-color="#E6F7FF"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="49" fill="url(#g-diy-cdr)"/>
+          <circle cx="50" cy="50" r="43" fill="none" stroke="#D8B4FE" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <text x="50" y="29" text-anchor="middle" font-size="7.5" font-weight="900" fill="#8E769B">${badge}</text>
+          <rect x="12" y="66" width="76" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.92" stroke="#FBCFE8" stroke-width="1"/>
+          <text x="50" y="77" text-anchor="middle" font-size="8" font-weight="900" fill="#D64B8A" font-family="'Zen Maru Gothic','Noto Sans TC',sans-serif">${safeText}</text>
+        </svg>
+        <div class="cd-holo-sheen"></div>
+        <div class="cd-spindle-ring"></div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. 本機儲存、100+ 曲庫動態快取與當日不重複機制
+    // =========================================================================
+    const memoryFallback = new Map();
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); }
+        catch { return memoryFallback.get(key) ?? null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); }
+        catch { memoryFallback.set(key, String(val)); }
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); }
+        catch { memoryFallback.delete(key); }
+      }
+    };
+
+    function getTodayDateStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getHistoryStorageKey(playlistKey) {
+      return `guess15_played_${getTodayDateStr()}_${playlistKey}`;
+    }
+
+    function getPlayedIds(playlistKey) {
+      try {
+        const raw = safeStorage.get(getHistoryStorageKey(playlistKey));
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addPlayedIds(playlistKey, trackIds) {
+      try {
+        const merged = Array.from(new Set([...getPlayedIds(playlistKey), ...trackIds.map(String)]));
+        safeStorage.set(getHistoryStorageKey(playlistKey), JSON.stringify(merged));
+      } catch {}
+    }
+
+    function resetTodayHistory() {
+      const prefix = `guess15_played_${getTodayDateStr()}_`;
+      try {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(prefix)) localStorage.removeItem(k);
+        }
+      } catch {}
+      for (const k of Array.from(memoryFallback.keys())) {
+        if (k.startsWith(prefix)) memoryFallback.delete(k);
+      }
+      updateHomeLcd();
+      showToast("已重置今日所有歌單的出題紀錄 ✨", "success");
+    }
+
+    // 100+ 首主題題庫快取（記憶體 + 本機儲存）
+    const themePoolMemory = new Map();
+    const themePoolInflight = new Map();
+
+    function getCachedThemePool(presetId) {
+      if (themePoolMemory.has(presetId)) return themePoolMemory.get(presetId);
+      try {
+        const raw = safeStorage.get(`guess15_pool_v1_${presetId}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length >= 20) {
+            themePoolMemory.set(presetId, parsed);
+            return parsed;
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    async function ensureThemePool(preset, onProgress) {
+      const cached = getCachedThemePool(preset.id);
+      if (cached) return cached;
+      if (themePoolInflight.has(preset.id)) return themePoolInflight.get(preset.id);
+
+      const job = (async () => {
+        const byId = new Map();
+        const seenName = new Set();
+        const seeds = preset.seeds || [];
+        const batchSize = 3;
+        let done = 0;
+
+        for (let i = 0; i < seeds.length; i += batchSize) {
+          const batch = seeds.slice(i, i + batchSize);
+          const results = await Promise.allSettled(batch.map(s => searchItunes(s, 12)));
+          for (const res of results) {
+            if (res.status !== 'fulfilled') continue;
+            for (const r of res.value) {
+              const tid = String(r.trackId);
+              const sig = `${(r.artistName || '').toLowerCase()}__${(r.trackName || '').toLowerCase()}`;
+              if (!byId.has(tid) && !seenName.has(sig)) {
+                seenName.add(sig);
+                byId.set(tid, {
+                  trackId: tid,
+                  title: r.trackName,
+                  artist: r.artistName,
+                  cover: (r.artworkUrl100 || '').replace('100x100', '300x300'),
+                  previewUrl: r.previewUrl
+                });
+              }
+            }
+          }
+          done = Math.min(seeds.length, i + batchSize);
+          if (onProgress) onProgress(Math.round((done / seeds.length) * 100), byId.size);
+        }
+
+        const list = Array.from(byId.values()).slice(0, 115);
+        if (list.length > 0) {
+          themePoolMemory.set(preset.id, list);
+          try { safeStorage.set(`guess15_pool_v1_${preset.id}`, JSON.stringify(list)); } catch {}
+        }
+        themePoolInflight.delete(preset.id);
+        return list;
+      })();
+
+      themePoolInflight.set(preset.id, job);
+      return job;
+    }
+
+    // =========================================================================
+    // 4. Firebase 線上多人房間初始化
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'guess15-y2k-cd';
+
+    function updateOnlineStatusBadge(ready, label) {
+      const dot = document.getElementById('online-status-dot');
+      const txt = document.getElementById('online-status-text');
+      if (!dot || !txt) return;
+      dot.className = `w-2.5 h-2.5 rounded-full ${ready ? 'bg-[#4ED9B1]' : 'bg-[#FBBF24]'}`;
+      txt.textContent = label;
+    }
+
+    async function initFirebase() {
+      const customRaw = safeStorage.get('guess15_custom_fb_config');
+      let configObj = null;
+      let usingCustom = false;
+
+      if (customRaw) {
+        try {
+          configObj = JSON.parse(customRaw);
+          usingCustom = true;
+        } catch {
+          updateOnlineStatusBadge(false, 'Firebase 設定格式錯誤');
+          return;
+        }
+      } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          configObj = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        } catch {}
+      }
+
+      if (!configObj || !configObj.apiKey) {
+        db = null;
+        currentUser = null;
+        updateOnlineStatusBadge(false, '離線 / 模擬模式');
+        return;
+      }
+
+      try {
+        const appName = usingCustom ? `custom_${Date.now()}` : `default_${Date.now()}`;
+        const fbApp = initializeApp(configObj, appName);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+        if (!usingCustom && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        updateOnlineStatusBadge(true, '線上房間已連線');
+      } catch (err) {
+        db = null;
+        currentUser = null;
+        updateOnlineStatusBadge(false, '離線 / 模擬模式');
+      }
+    }
+
+    // =========================================================================
+    // 5. 全域狀態管理
+    // =========================================================================
+    const state = {
+      sourceTab: "preset",
+      diyModalMode: "keyword",
+      diyLabel: "",
+      selectedPresetIndex: 0,
+      wheelOffset: 0,
+      deckSpinning: true,
+      questionCount: 10,
+      localPlayers: [
+        { id: "p1", name: "玩家 1", score: 0 },
+        { id: "p2", name: "玩家 2", score: 0 }
+      ],
+      localGame: {
+        playlistKey: "", playlistName: "", questions: [], currentIndex: 0,
+        revealed: false, selectedArtistWinners: new Set(), selectedTitleWinners: new Set()
+      },
+      online: {
+        isSim: false,
+        roomCode: null, isHost: false, myName: "", myUid: null,
+        unsubscribe: null, roomData: null,
+        roundAudioStartTime: null, lastRoundKey: null,
+        reviewArtistWinnerId: null, reviewTitleWinnerId: null,
+        simTimers: []
+      }
+    };
+
+    // =========================================================================
+    // 6. 左側半圓弧形 CD 轉盤 + 真實座標 FLIP 雙向飛行動畫
+    // =========================================================================
+    let isAnimatingFlip = false;
+
+    function wrapIndex(idx, len) { return ((idx % len) + len) % len; }
+
+    function renderCdWheel() {
+      const container = document.getElementById('cd-wheel-items');
+      const total = PRESET_PLAYLISTS.length;
+      if (container.children.length !== total) {
+        container.innerHTML = "";
+        PRESET_PLAYLISTS.forEach((p, idx) => {
+          const slot = document.createElement('div');
+          slot.className = "wheel-cd-slot";
+          slot.dataset.idx = idx;
+          slot.innerHTML = `<div class="cd-disc w-full h-full">${getPresetCdMarkup(p)}</div>`;
+          slot.addEventListener('click', () => {
+            if (idx === state.selectedPresetIndex && state.sourceTab === 'preset') return;
+            selectPresetWithFlip(idx, slot);
+          });
+          container.appendChild(slot);
+        });
+      }
+
+      const stage = document.getElementById('cd-wheel-stage');
+      const stageW = stage.clientWidth || 360;
+      const stageH = stage.clientHeight || 440;
+      // 半圓弧圓心設在左側偏左，讓 CD 沿著右側弧線漂亮展開
+      const centerX = Math.max(20, stageW * 0.14);
+      const centerY = stageH * 0.5;
+      const radiusX = Math.min(210, stageW * 0.58);
+      const radiusY = stageH * 0.44;
+      const angleStep = 0.56; // 每張 CD 的弧度間隔
+
+      Array.from(container.children).forEach((slot, idx) => {
+        let diff = idx - state.wheelOffset;
+        while (diff > total / 2) diff -= total;
+        while (diff < -total / 2) diff += total;
+
+        const angle = diff * angleStep;
+        const visible = Math.abs(diff) <= 3.1;
+        const x = centerX + Math.cos(angle) * radiusX;
+        const y = centerY + Math.sin(angle) * radiusY;
+        const scale = Math.max(0.68, 1.05 - Math.abs(diff) * 0.13);
+        const zIndex = Math.round(20 - Math.abs(diff) * 4);
+        const isInDeck = (idx === state.selectedPresetIndex && state.sourceTab === 'preset');
+
+        slot.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+        slot.style.zIndex = zIndex;
+        slot.style.opacity = !visible ? "0" : (isInDeck ? "0.18" : String(Math.max(0.45, 1 - Math.abs(diff) * 0.18)));
+        slot.classList.toggle('is-playing-in-deck', isInDeck);
+      });
+
+      document.getElementById('wheel-index-indicator').textContent =
+        `CD ${state.selectedPresetIndex + 1} / ${total}`;
+    }
+
+    function selectPresetWithFlip(newIdx, clickedSlotEl = null) {
+      if (isAnimatingFlip) return;
+      isAnimatingFlip = true;
+
+      const oldIdx = state.selectedPresetIndex;
+      const oldPreset = PRESET_PLAYLISTS[oldIdx];
+      const newPreset = PRESET_PLAYLISTS[newIdx];
+      const slots = document.getElementById('cd-wheel-items').children;
+      const fromSlot = clickedSlotEl || slots[newIdx];
+      const returnSlot = slots[oldIdx];
+      const deckCd = document.getElementById('home-active-cd');
+      const flyingLayer = document.getElementById('flying-cd-layer');
+
+      const fromRect = fromSlot ? fromSlot.getBoundingClientRect() : null;
+      const deckRect = deckCd.getBoundingClientRect();
+      const returnRect = returnSlot ? returnSlot.getBoundingClientRect() : null;
+
+      // 1. 建立飛回左側軌道的舊 CD 動畫
+      if (returnRect && oldIdx !== newIdx && returnRect.width > 0) {
+        const outClone = document.createElement('div');
+        outClone.className = "cd-disc fixed";
+        outClone.style.left = `${deckRect.left}px`;
+        outClone.style.top = `${deckRect.top}px`;
+        outClone.style.width = `${deckRect.width}px`;
+        outClone.style.height = `${deckRect.height}px`;
+        outClone.innerHTML = getPresetCdMarkup(oldPreset);
+        flyingLayer.appendChild(outClone);
+
+        const dx = (returnRect.left + returnRect.width / 2) - (deckRect.left + deckRect.width / 2);
+        const dy = (returnRect.top + returnRect.height / 2) - (deckRect.top + deckRect.height / 2);
+        const s = returnRect.width / deckRect.width;
+
+        outClone.animate([
+          { transform: "translate(0, 0) scale(1) rotate(0deg)", opacity: 1 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 38}px) scale(${(1 + s) / 2}) rotate(-150deg)`, opacity: 0.9 },
+          { transform: `translate(${dx}px, ${dy}px) scale(${s}) rotate(-300deg)`, opacity: 0.2 }
+        ], { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" })
+          .onfinish = () => outClone.remove();
+      }
+
+      // 2. 建立從左側軌道飛進右側壓克力播放器的新 CD 動畫
+      deckCd.style.opacity = "0";
+      if (fromRect && fromRect.width > 0) {
+        const inClone = document.createElement('div');
+        inClone.className = "cd-disc fixed";
+        inClone.style.left = `${fromRect.left}px`;
+        inClone.style.top = `${fromRect.top}px`;
+        inClone.style.width = `${fromRect.width}px`;
+        inClone.style.height = `${fromRect.height}px`;
+        inClone.innerHTML = getPresetCdMarkup(newPreset);
+        flyingLayer.appendChild(inClone);
+
+        const dx = (deckRect.left + deckRect.width / 2) - (fromRect.left + fromRect.width / 2);
+        const dy = (deckRect.top + deckRect.height / 2) - (fromRect.top + fromRect.height / 2);
+        const s = deckRect.width / fromRect.width;
+
+        inClone.animate([
+          { transform: "translate(0, 0) scale(1) rotate(-220deg)", opacity: 0.95 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 46}px) scale(${(1 + s) * 0.54}) rotate(-70deg)`, opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) scale(${s}) rotate(0deg)`, opacity: 1 }
+        ], { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" })
+          .onfinish = () => {
+            inClone.remove();
+            deckCd.innerHTML = getPresetCdMarkup(newPreset);
+            deckCd.style.opacity = "1";
+            isAnimatingFlip = false;
+          };
+      } else {
+        deckCd.innerHTML = getPresetCdMarkup(newPreset);
+        deckCd.style.opacity = "1";
+        isAnimatingFlip = false;
+      }
+
+      state.sourceTab = "preset";
+      state.selectedPresetIndex = newIdx;
+      state.wheelOffset = newIdx;
+      syncSourceTabsUI();
+      renderCdWheel();
+      document.getElementById('home-mascot-speech').textContent = newPreset.speech;
+
+      // 背景預載 100+ 首題庫並在 LCD 顯示進度
+      if (!getCachedThemePool(newPreset.id)) {
+        const wrap = document.getElementById('home-lcd-progress-wrap');
+        const bar = document.getElementById('home-lcd-progress-bar');
+        wrap.classList.remove('hidden');
+        bar.style.width = "8%";
+        ensureThemePool(newPreset, (pct, count) => {
+          if (PRESET_PLAYLISTS[state.selectedPresetIndex].id === newPreset.id && state.sourceTab === 'preset') {
+            bar.style.width = `${pct}%`;
+            document.getElementById('home-lcd-sub').textContent = `載入曲庫中... 已收錄 ${count} 首 (${pct}%)`;
+          }
+        }).then(() => {
+          wrap.classList.add('hidden');
+          updateHomeLcd();
+        });
+      }
+    }
+
+    function stepWheel(delta) {
+      const next = wrapIndex(state.selectedPresetIndex + delta, PRESET_PLAYLISTS.length);
+      selectPresetWithFlip(next);
+    }
+
+    // 綁定滾輪與拖曳滑動事件到左側轉盤
+    function initWheelGestures() {
+      const stage = document.getElementById('cd-wheel-stage');
+      let wheelLock = false;
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        state.wheelOffset = wrapIndex(state.wheelOffset + (e.deltaY > 0 ? 1 : -1), PRESET_PLAYLISTS.length);
+        renderCdWheel();
+        setTimeout(() => { wheelLock = false; }, 110);
+      }, { passive: false });
+
+      let dragging = false, startY = 0, startOffset = 0;
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.wheel-cd-slot')) return;
+        dragging = true;
+        startY = e.clientY;
+        startOffset = state.wheelOffset;
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dy = e.clientY - startY;
+        state.wheelOffset = wrapIndex(Math.round(startOffset - dy / 55), PRESET_PLAYLISTS.length);
+        renderCdWheel();
+      });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('resize', renderCdWheel);
+    }
+
+    // =========================================================================
+    // 7. 換題目動畫 + 15 秒平滑淡出無廣告播放引擎
+    // =========================================================================
+    function triggerCdSwap(cdElId, newHtml, spinAfter = false) {
+      const cdEl = document.getElementById(cdElId);
+      if (!cdEl) return;
+      cdEl.classList.remove('cd-spinning', 'cd-paused', 'anim-cd-insert');
+      cdEl.classList.add('anim-cd-eject');
+      setTimeout(() => {
+        cdEl.innerHTML = newHtml;
+        cdEl.classList.remove('anim-cd-eject');
+        cdEl.classList.add('anim-cd-insert');
+        setTimeout(() => {
+          cdEl.classList.remove('anim-cd-insert');
+          cdEl.classList.add(spinAfter ? 'cd-spinning' : 'cd-paused');
+        }, 460);
+      }, 360);
+    }
+
+    const audioEl = document.getElementById('game-audio');
+    let audioTimer = null;
+    const MAX_SEC = 15.0;
+    const FADE_START = 13.5;
+
+    function setCdSpinning(cdId, spinning) {
+      const el = document.getElementById(cdId);
+      if (!el) return;
+      el.classList.toggle('cd-spinning', spinning);
+      el.classList.toggle('cd-paused', !spinning);
+    }
+
+    function stopAudio() {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      audioEl.volume = 1;
+      clearInterval(audioTimer);
+      setCdSpinning('local-active-cd', false);
+      setCdSpinning('online-active-cd', false);
+    }
+
+    function play15SecAudio(previewUrl, mode, onStarted, onEnded) {
+      stopAudio();
+      if (!previewUrl) return;
+      audioEl.src = previewUrl;
+      audioEl.currentTime = 0;
+      audioEl.volume = 1;
+
+      const cdId = mode === 'local' ? 'local-active-cd' : 'online-active-cd';
+      const timeEl = document.getElementById(mode === 'local' ? 'local-time-current' : 'online-time-current');
+      const barEl = document.getElementById(mode === 'local' ? 'local-progress-bar' : 'online-progress-bar');
+      const statusEl = mode === 'local' ? document.getElementById('local-lcd-status') : null;
+
+      timeEl.textContent = "00.0";
+      barEl.style.width = "0%";
+
+      const p = audioEl.play();
+      if (p !== undefined) {
+        p.then(() => {
+          setCdSpinning(cdId, true);
+          if (statusEl) statusEl.textContent = "▶ SPINNING 15s...";
+          if (onStarted) onStarted();
+
+          audioTimer = setInterval(() => {
+            const cur = audioEl.currentTime;
+            if (cur >= FADE_START && cur < MAX_SEC) {
+              audioEl.volume = Math.max(0, (MAX_SEC - cur) / (MAX_SEC - FADE_START));
+            }
+            if (cur >= MAX_SEC || audioEl.ended) {
+              stopAudio();
+              timeEl.textContent = "15.0";
+              barEl.style.width = "100%";
+              if (statusEl) statusEl.textContent = "■ TIME'S UP!";
+              if (onEnded) onEnded();
+            } else {
+              timeEl.textContent = cur.toFixed(1).padStart(4, '0');
+              barEl.style.width = `${Math.min(100, (cur / MAX_SEC) * 100)}%`;
+            }
+          }, 75);
+        }).catch(() => {
+          if (mode === 'online') {
+            document.getElementById('btn-online-manual-play').classList.remove('hidden');
+          } else {
+            showToast("請再點一次播放鍵啟動聲音 🎵", "info");
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. iTunes 無廣告試聽配對與 YouTube 清單解析
+    // =========================================================================
+    async function searchItunes(term, limit = 5) {
+      const url = `https://itunes.apple.com/search?country=TW&media=music&entity=song&limit=${limit}&term=${encodeURIComponent(term)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("iTunes 搜尋失敗");
+      const data = await res.json();
+      return (data.results || []).filter(r => r.previewUrl && r.trackId);
+    }
+
+    function cleanYtTitle(raw) {
+      return raw
+        .replace(/\[.*?\]/g, '').replace(/【.*?】/g, '')
+        .replace(/\(.*?(MV|Official|Audio|Lyric|歌詞|完整版|高音質|HD|4K|Live|feat\..*?)\)/gi, '')
+        .replace(/(Official\s*Music\s*Video|Official\s*MV|Official\s*Video|Official\s*Audio|Lyrics?|HD|4K|MV)/gi, '')
+        .replace(/[-–—|｜]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function extractYtListId(urlStr) {
+      try { return new URL(urlStr).searchParams.get('list'); }
+      catch { const m = urlStr.match(/[?&]list=([a-zA-Z0-9_-]+)/); return m ? m[1] : null; }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    async function buildQuestionPool() {
+      const target = state.questionCount;
+      let playlistKey = "", playlistName = "", matched = [];
+
+      if (state.sourceTab === 'preset') {
+        const preset = PRESET_PLAYLISTS[state.selectedPresetIndex];
+        playlistKey = `preset_${preset.id}`;
+        playlistName = preset.name;
+        const playedSet = new Set(getPlayedIds(playlistKey));
+        if (!getCachedThemePool(preset.id)) {
+          showLoading(`正在建立「${preset.name}」100+ 首題庫...`, "首次載入後將自動快取，下次秒開 ✨");
+        }
+        const fullPool = await ensureThemePool(preset, (pct, count) => {
+          document.getElementById('loading-subtext').textContent = `已收錄 ${count} 首無廣告曲目 (${pct}%) ✨`;
+        });
+        matched = shuffle(fullPool.filter(q => !playedSet.has(String(q.trackId)))).slice(0, target);
+      } else if (state.sourceTab === 'keyword') {
+        const kw = document.getElementById('input-keyword').value.trim();
+        if (!kw) { showToast("請先輸入關鍵字喔！", "error"); return null; }
+        playlistKey = `kw_${kw.toLowerCase()}`;
+        playlistName = `關鍵字：${kw}`;
+        const playedSet = new Set(getPlayedIds(playlistKey));
+        showLoading(`正在搜尋「${kw}」專屬歌單...`, "配對無廣告試聽檔中");
+        const res = await searchItunes(kw, 50);
+        const uniq = new Map();
+        for (const r of res) {
+          const tid = String(r.trackId);
+          if (!playedSet.has(tid) && !uniq.has(r.trackName)) {
+            uniq.set(r.trackName, {
+              trackId: tid, title: r.trackName, artist: r.artistName,
+              cover: (r.artworkUrl100 || "").replace("100x100", "300x300"),
+              previewUrl: r.previewUrl
+            });
+          }
+        }
+        matched = shuffle([...uniq.values()]).slice(0, target);
+      } else if (state.sourceTab === 'youtube') {
+        const ytUrl = document.getElementById('input-yt-url').value.trim();
+        const ytKey = safeStorage.get('guess15_yt_api_key') || "";
+        const listId = extractYtListId(ytUrl);
+        if (!listId) { showToast("請貼上包含 list= 的公開 YouTube 播放清單網址", "error"); return null; }
+        if (!ytKey) { showToast("請先到右上角「API / 設定」填入 YouTube API Key", "error"); return null; }
+        playlistKey = `yt_${listId}`;
+        playlistName = "YouTube 專屬清單";
+        const playedSet = new Set(getPlayedIds(playlistKey));
+
+        showLoading("正在讀取 YouTube 播放清單...", "抓取曲目中");
+        const r = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${encodeURIComponent(listId)}&key=${encodeURIComponent(ytKey)}`);
+        if (!r.ok) { hideLoading(); showToast("無法讀取清單，請確認連結為公開且 API Key 正確", "error"); return null; }
+        const data = await r.json();
+        const items = shuffle(data.items || []);
+
+        showLoading("正在配對無廣告試聽音源...", `0 / ${target} 首`);
+        for (const it of items) {
+          if (matched.length >= target) break;
+          const raw = it?.snippet?.title;
+          if (!raw || raw === "Deleted video" || raw === "Private video") continue;
+          const cleaned = cleanYtTitle(raw);
+          if (!cleaned) continue;
+          try {
+            const res = await searchItunes(cleaned, 2);
+            const found = res.find(x => !playedSet.has(String(x.trackId)) && !matched.some(m => m.trackId === String(x.trackId)));
+            if (found) {
+              matched.push({
+                trackId: String(found.trackId), title: found.trackName, artist: found.artistName,
+                cover: (found.artworkUrl100 || "").replace("100x100", "300x300"),
+                previewUrl: found.previewUrl
+              });
+              document.getElementById('loading-subtext').textContent = `已配對 ${matched.length} / ${target} 首 ✨`;
+            }
+          } catch {}
+        }
+      }
+
+      hideLoading();
+      if (matched.length === 0) {
+        showToast("找不到尚未出過的可試聽歌曲！請重置今日紀錄或換張 CD。", "error");
+        return null;
+      }
+      if (matched.length < target) {
+        showToast(`今日未重複歌曲僅剩 ${matched.length} 首，將以此數量開局 ✨`, "info");
+      }
+      return { playlistKey, playlistName, questions: matched };
+    }
+
+    // =========================================================================
+    // 9. UI 輔助
+    // =========================================================================
+    const views = ['view-home', 'view-local-game', 'view-online-room', 'view-summary'];
+    function showView(id) {
+      stopAudio();
+      views.forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'view-home') setTimeout(renderCdWheel, 50);
+    }
+    function showLoading(t, s = "") {
+      document.getElementById('loading-text').textContent = t;
+      document.getElementById('loading-subtext').textContent = s;
+      document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+    function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function showToast(msg, type = "info") {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'error' ? 'bg-[#FF6FA8] text-white' : type === 'success' ? 'bg-[#6CE5C2] text-[#1F5445]' : 'bg-[#5A4266] text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-full border-2 border-white shadow-lg text-xs sm:text-sm font-black ${style}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function updateHomeLcd() {
+      const titleEl = document.getElementById('home-lcd-title');
+      const subEl = document.getElementById('home-lcd-sub');
+      const wrap = document.getElementById('home-lcd-progress-wrap');
+      if (state.sourceTab === 'preset') {
+        const p = PRESET_PLAYLISTS[state.selectedPresetIndex];
+        const played = getPlayedIds(`preset_${p.id}`).length;
+        const cached = getCachedThemePool(p.id);
+        titleEl.textContent = p.name;
+        if (cached) {
+          wrap.classList.add('hidden');
+          subEl.textContent = `已快取 ${cached.length} 首・今日已出 ${played} 首`;
+        } else {
+          subEl.textContent = `100+ 首題庫・今日已出 ${played} 首`;
+        }
+      } else if (state.sourceTab === 'keyword') {
+        wrap.classList.add('hidden');
+        const kw = state.diyLabel || document.getElementById('input-keyword').value.trim() || "自訂關鍵字";
+        titleEl.textContent = `🔍 ${kw}`;
+        subEl.textContent = "DIY 自訂空白 CD 已放入・點下方開始遊玩";
+      } else {
+        wrap.classList.add('hidden');
+        titleEl.textContent = "📺 YouTube 專屬清單";
+        subEl.textContent = "DIY 清單 CD 已放入・自動配對無廣告試聽";
+      }
+    }
+
+    function syncSourceTabsUI() {
+      document.querySelectorAll('.diy-mode-btn').forEach(b => {
+        const active = b.dataset.diyMode === state.diyModalMode;
+        b.className = `diy-mode-btn sewing-btn px-3.5 py-1.5 text-xs font-black ${active ? 'bg-[#FFE57F] text-[#5A4266]' : 'bg-white text-[#6E597A]'}`;
+      });
+      document.getElementById('diy-keyword-panel').classList.toggle('hidden', state.diyModalMode !== 'keyword');
+      document.getElementById('diy-youtube-panel').classList.toggle('hidden', state.diyModalMode !== 'youtube');
+      document.getElementById('yt-key-warning').classList.toggle('hidden', !!safeStorage.get('guess15_yt_api_key'));
+
+      const badge = document.getElementById('diy-sleeve-status-badge');
+      if (state.sourceTab === 'keyword') {
+        badge.textContent = `已燒錄：${(state.diyLabel || "關鍵字").slice(0, 8)}`;
+        badge.className = "px-2.5 py-0.5 text-[10px] font-black rounded-full bg-[#D7FAF0] text-[#178266] border border-white";
+      } else if (state.sourceTab === 'youtube') {
+        badge.textContent = "已燒錄：YT 清單";
+        badge.className = "px-2.5 py-0.5 text-[10px] font-black rounded-full bg-[#D7FAF0] text-[#178266] border border-white";
+      } else {
+        badge.textContent = "空白 CD-R 待燒錄";
+        badge.className = "px-2.5 py-0.5 text-[10px] font-black rounded-full bg-[#EEF6FF] text-[#3B73B9] border border-white";
+      }
+      updateHomeLcd();
+    }
+
+    // =========================================================================
+    // 10. 實體聚會模式
+    // =========================================================================
+    function renderLocalPlayersModalList() {
+      const box = document.getElementById('local-players-list');
+      box.innerHTML = "";
+      state.localPlayers.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#FFF7FC] border border-[#F5D6EC]";
+        row.innerHTML = `
+          <span class="font-bold text-sm text-[#4A3B52]">${idx + 1}. ${escapeHtml(p.name)}</span>
+          <button type="button" class="text-xs font-black text-[#FF6FA8] hover:underline px-2">刪除</button>
+        `;
+        row.querySelector('button').onclick = () => {
+          if (state.localPlayers.length <= 1) { showToast("至少需要 1 位玩家喔！", "error"); return; }
+          state.localPlayers = state.localPlayers.filter(x => x.id !== p.id);
+          renderLocalPlayersModalList();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    function startLocalGame(pool) {
+      state.localPlayers.forEach(p => p.score = 0);
+      state.localGame = {
+        playlistKey: pool.playlistKey, playlistName: pool.playlistName,
+        questions: pool.questions, currentIndex: 0, revealed: false,
+        selectedArtistWinners: new Set(), selectedTitleWinners: new Set()
+      };
+      addPlayedIds(pool.playlistKey, pool.questions.map(q => q.trackId));
+      showView('view-local-game');
+      document.getElementById('local-active-cd').innerHTML = getMysteryCdMarkup();
+      renderLocalQuestion(false);
+    }
+
+    function renderLocalQuestion(animateSwap = true) {
+      stopAudio();
+      const lg = state.localGame;
+      const q = lg.questions[lg.currentIndex];
+      lg.revealed = false;
+      lg.selectedArtistWinners.clear();
+      lg.selectedTitleWinners.clear();
+
+      document.getElementById('local-progress-badge').textContent = `第 ${lg.currentIndex + 1} / ${lg.questions.length} 題`;
+      document.getElementById('local-lcd-status').textContent = "● READY TO SPIN";
+      document.getElementById('local-time-current').textContent = "00.0";
+      document.getElementById('local-progress-bar').style.width = "0%";
+      document.getElementById('local-mystery-box').classList.remove('hidden');
+      document.getElementById('local-reveal-box').classList.add('hidden');
+      document.getElementById('local-scoring-box').classList.add('hidden');
+      document.getElementById('btn-local-reveal').disabled = false;
+
+      document.getElementById('local-reveal-cover').src = q.cover || "https://placehold.co/300x300/FFE4F2/5A4266?text=CD";
+      document.getElementById('local-reveal-title').textContent = q.title;
+      document.getElementById('local-reveal-artist').textContent = q.artist;
+
+      if (animateSwap) triggerCdSwap('local-active-cd', getMysteryCdMarkup(), false);
+      else document.getElementById('local-active-cd').innerHTML = getMysteryCdMarkup();
+      renderLocalScoreboard();
+    }
+
+    function renderLocalScoreboard() {
+      const sorted = [...state.localPlayers].sort((a, b) => b.score - a.score);
+      document.getElementById('local-scoreboard').innerHTML = sorted.map((p, idx) => `
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl border-2 border-white shadow-sm ${idx === 0 && p.score > 0 ? 'bg-gradient-to-r from-[#FFF3C4] to-[#FFE4F2]' : 'bg-white/80'}">
+          <div class="flex items-center gap-2.5">
+            <span class="font-black text-xs w-5 text-[#8E769B]">${idx === 0 && p.score > 0 ? '👑' : `${idx + 1}.`}</span>
+            <span class="font-bold text-sm text-[#4A3B52]">${escapeHtml(p.name)}</span>
+          </div>
+          <span class="font-black text-base text-[#D64B8A]">${p.score} 分</span>
+        </div>
+      `).join('');
+    }
+
+    function renderLocalScoringButtons() {
+      const box = document.getElementById('local-scoring-players');
+      box.innerHTML = "";
+      state.localPlayers.forEach(p => {
+        const hasA = state.localGame.selectedArtistWinners.has(p.id);
+        const hasT = state.localGame.selectedTitleWinners.has(p.id);
+        const row = document.createElement('div');
+        row.className = "flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-[#FFF9FC] border border-[#F5D6EC]";
+        row.innerHTML = `
+          <span class="font-black text-sm text-[#4A3B52]">${escapeHtml(p.name)}</span>
+          <div class="flex items-center gap-2">
+            <button data-act="artist" class="sewing-btn px-3 py-1.5 text-xs font-black ${hasA ? 'bg-[#5EAFFF] text-white' : 'bg-white text-[#3B73B9]'}">歌手 +1</button>
+            <button data-act="title" class="sewing-btn px-3 py-1.5 text-xs font-black ${hasT ? 'bg-[#FF6FA8] text-white' : 'bg-white text-[#D64B8A]'}">歌名 +3</button>
+            <button data-act="both" class="sewing-btn px-3 py-1.5 text-xs font-black ${hasA && hasT ? 'bg-[#FFE57F] text-[#5A4266]' : 'bg-white text-[#734CC2]'}">全對 +4</button>
+          </div>
+        `;
+        row.querySelector('[data-act="artist"]').onclick = () => {
+          hasA ? state.localGame.selectedArtistWinners.delete(p.id) : state.localGame.selectedArtistWinners.add(p.id);
+          renderLocalScoringButtons();
+        };
+        row.querySelector('[data-act="title"]').onclick = () => {
+          hasT ? state.localGame.selectedTitleWinners.delete(p.id) : state.localGame.selectedTitleWinners.add(p.id);
+          renderLocalScoringButtons();
+        };
+        row.querySelector('[data-act="both"]').onclick = () => {
+          if (hasA && hasT) {
+            state.localGame.selectedArtistWinners.delete(p.id);
+            state.localGame.selectedTitleWinners.delete(p.id);
+          } else {
+            state.localGame.selectedArtistWinners.add(p.id);
+            state.localGame.selectedTitleWinners.add(p.id);
+          }
+          renderLocalScoringButtons();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 11. 線上多人模式（Firestore 真實同步 + 本機模擬預覽模式）
+    // =========================================================================
+    function generateRoomCode() {
+      const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return Array.from({ length: 6 }, () => c[Math.floor(Math.random() * c.length)]).join('');
+    }
+    function getRoomRef(code) { return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code); }
+
+    function clearSimTimers() {
+      state.online.simTimers.forEach(t => clearTimeout(t));
+      state.online.simTimers = [];
+    }
+
+    function startSimOnlineRoom(pool, hostName) {
+      clearSimTimers();
+      const myUid = "sim_host";
+      const roomCode = "SIM" + generateRoomCode().slice(0, 3);
+      addPlayedIds(pool.playlistKey, pool.questions.map(q => q.trackId));
+      state.online = {
+        isSim: true, roomCode, isHost: true, myName: hostName, myUid,
+        unsubscribe: null, roundAudioStartTime: null, lastRoundKey: null,
+        reviewArtistWinnerId: null, reviewTitleWinnerId: null, simTimers: [],
+        roomData: {
+          roomCode, hostId: myUid, playlistName: pool.playlistName,
+          questions: pool.questions, currentIndex: 0, phase: "lobby",
+          players: {
+            [myUid]: { name: hostName, score: 0, isHost: true },
+            bot_1: { name: "麻糬小幫手", score: 0, isHost: false },
+            bot_2: { name: "Y2K 樂迷", score: 0, isHost: false }
+          },
+          answers: {}
+        }
+      };
+      document.getElementById('online-mode-tag').textContent = "🧪 線上模擬預覽";
+      document.getElementById('online-room-code-display').textContent = roomCode;
+      document.getElementById('online-active-cd').innerHTML = getMysteryCdMarkup();
+      showView('view-online-room');
+      renderOnlineRoom(state.online.roomData);
+    }
+
+    function scheduleSimBotAnswers(data) {
+      clearSimTimers();
+      const q = data.questions[data.currentIndex];
+      const t1 = setTimeout(() => {
+        if (!state.online.isSim || state.online.roomData.phase !== 'playing') return;
+        state.online.roomData.answers.bot_1 = {
+          ...(state.online.roomData.answers.bot_1 || {}),
+          artist: { text: q.artist, elapsed: +(2.4 + Math.random() * 2.2).toFixed(2) }
+        };
+        renderOnlineRoom(state.online.roomData);
+      }, 2800);
+      const t2 = setTimeout(() => {
+        if (!state.online.isSim || state.online.roomData.phase !== 'playing') return;
+        state.online.roomData.answers.bot_2 = {
+          ...(state.online.roomData.answers.bot_2 || {}),
+          title: { text: q.title, elapsed: +(4.5 + Math.random() * 3.1).toFixed(2) }
+        };
+        renderOnlineRoom(state.online.roomData);
+      }, 5200);
+      state.online.simTimers.push(t1, t2);
+    }
+
+    async function createOnlineRoom(pool, hostName) {
+      if (!db || !currentUser) {
+        showToast("未偵測到 Firebase，請先到右上角設定或使用「本機模擬預覽」", "error");
+        return;
+      }
+      showLoading("正在建立線上房間...", "同步 CD 題庫中");
+      try {
+        const roomCode = generateRoomCode();
+        const uid = currentUser.uid;
+        addPlayedIds(pool.playlistKey, pool.questions.map(q => q.trackId));
+        await setDoc(getRoomRef(roomCode), {
+          roomCode, hostId: uid, playlistName: pool.playlistName,
+          questions: pool.questions, currentIndex: 0, phase: "lobby",
+          players: { [uid]: { name: hostName, score: 0, isHost: true } },
+          answers: {}, createdAt: Date.now()
+        });
+        hideLoading();
+        enterOnlineRoom(roomCode, true, hostName);
+      } catch (e) {
+        hideLoading();
+        showToast("建立房間失敗：" + e.message, "error");
+      }
+    }
+
+    async function joinOnlineRoom(codeRaw, playerName) {
+      if (!db || !currentUser) { showToast("請先在右上角設定 Firebase Config 才能加入房間", "error"); return; }
+      const code = codeRaw.trim().toUpperCase();
+      showLoading("正在進入房間...", `房號 ${code}`);
+      try {
+        const ref = getRoomRef(code);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) { hideLoading(); showToast("找不到此房間，請確認房號", "error"); return; }
+        const data = snap.data();
+        const uid = currentUser.uid;
+        if (!data.players || !data.players[uid]) {
+          await updateDoc(ref, { [`players.${uid}`]: { name: playerName, score: 0, isHost: false } });
+        }
+        hideLoading();
+        enterOnlineRoom(code, data.hostId === uid, playerName);
+      } catch (e) {
+        hideLoading();
+        showToast("加入房間失敗：" + e.message, "error");
+      }
+    }
+
+    function enterOnlineRoom(roomCode, isHost, myName) {
+      if (state.online.unsubscribe) state.online.unsubscribe();
+      clearSimTimers();
+      state.online = {
+        isSim: false, roomCode, isHost, myName, myUid: currentUser?.uid,
+        unsubscribe: null, roomData: null, roundAudioStartTime: null,
+        lastRoundKey: null, reviewArtistWinnerId: null, reviewTitleWinnerId: null, simTimers: []
+      };
+      document.getElementById('online-mode-tag').textContent = "🎧 線上房間";
+      document.getElementById('online-room-code-display').textContent = roomCode;
+      document.getElementById('online-active-cd').innerHTML = getMysteryCdMarkup();
+      showView('view-online-room');
+
+      state.online.unsubscribe = onSnapshot(getRoomRef(roomCode), (snap) => {
+        if (!snap.exists()) { showToast("房間已關閉", "info"); leaveOnlineRoom(); return; }
+        const data = snap.data();
+        state.online.roomData = data;
+        state.online.isHost = (data.hostId === currentUser?.uid);
+        renderOnlineRoom(data);
+      }, () => showToast("連線監聽中斷", "error"));
+    }
+
+    function leaveOnlineRoom() {
+      if (state.online.unsubscribe) { state.online.unsubscribe(); state.online.unsubscribe = null; }
+      clearSimTimers();
+      state.online.isSim = false;
+      stopAudio();
+      showView('view-home');
+    }
+
+    function renderOnlineRoom(data) {
+      const isHost = state.online.isHost;
+      const uid = state.online.myUid;
+      const playersArr = Object.entries(data.players || {}).map(([id, p]) => ({ id, ...p }));
+
+      document.getElementById('online-phase-lobby').classList.toggle('hidden', data.phase !== 'lobby');
+      document.getElementById('online-phase-playing').classList.toggle('hidden', data.phase !== 'playing');
+      document.getElementById('online-phase-review').classList.toggle('hidden', data.phase !== 'review');
+
+      if (data.phase === 'finished') { showSummary(playersArr, data.playlistName); return; }
+
+      if (data.phase === 'lobby') {
+        document.getElementById('online-round-badge').textContent = "等待開局";
+        document.getElementById('lobby-playlist-name').textContent = data.playlistName;
+        document.getElementById('lobby-total-questions').textContent = data.questions.length;
+        document.getElementById('lobby-my-role').textContent = isHost ? "主持人（同時參與猜歌）" : "挑戰者";
+        document.getElementById('lobby-player-count').textContent = `${playersArr.length} 人`;
+        document.getElementById('lobby-host-controls').classList.toggle('hidden', !isHost);
+        document.getElementById('lobby-guest-wait').classList.toggle('hidden', isHost);
+        document.getElementById('lobby-players-list').innerHTML = playersArr.map(p => `
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#FFF7FC] border border-[#F5D6EC]">
+            <span class="font-bold text-sm text-[#4A3B52]">${escapeHtml(p.name)}</span>
+            ${p.isHost ? '<span class="text-[10px] font-black px-2 py-0.5 bg-[#FFE57F] rounded-full">主持人</span>' : ''}
+          </div>
+        `).join('');
+      } else if (data.phase === 'playing') {
+        const q = data.questions[data.currentIndex];
+        document.getElementById('online-round-badge').textContent = `第 ${data.currentIndex + 1} / ${data.questions.length} 題`;
+        document.getElementById('online-host-playing-bar').classList.toggle('hidden', !isHost);
+
+        const roundKey = `play_${data.currentIndex}`;
+        if (state.online.lastRoundKey !== roundKey) {
+          state.online.lastRoundKey = roundKey;
+          state.online.roundAudioStartTime = Date.now();
+          document.getElementById('input-online-artist').value = "";
+          document.getElementById('input-online-title').value = "";
+          document.getElementById('btn-online-manual-play').classList.add('hidden');
+          triggerCdSwap('online-active-cd', getMysteryCdMarkup(), false);
+          setTimeout(() => {
+            play15SecAudio(q.previewUrl, 'online', () => { state.online.roundAudioStartTime = Date.now(); });
+          }, 420);
+          if (state.online.isSim) scheduleSimBotAnswers(data);
+        }
+
+        const myAns = (data.answers && data.answers[uid]) || {};
+        const aInp = document.getElementById('input-online-artist'), aBtn = document.getElementById('btn-submit-artist'), aBadge = document.getElementById('my-artist-time-badge');
+        if (myAns.artist) {
+          aInp.value = myAns.artist.text; aInp.disabled = true; aBtn.disabled = true;
+          aBadge.textContent = `${myAns.artist.elapsed.toFixed(2)}s`; aBadge.classList.remove('hidden');
+        } else { aInp.disabled = false; aBtn.disabled = false; aBadge.classList.add('hidden'); }
+
+        const tInp = document.getElementById('input-online-title'), tBtn = document.getElementById('btn-submit-title'), tBadge = document.getElementById('my-title-time-badge');
+        if (myAns.title) {
+          tInp.value = myAns.title.text; tInp.disabled = true; tBtn.disabled = true;
+          tBadge.textContent = `${myAns.title.elapsed.toFixed(2)}s`; tBadge.classList.remove('hidden');
+        } else { tInp.disabled = false; tBtn.disabled = false; tBadge.classList.add('hidden'); }
+
+        document.getElementById('online-playing-players').innerHTML = playersArr.sort((a, b) => b.score - a.score).map(p => {
+          const ans = (data.answers && data.answers[p.id]) || {};
+          return `
+            <div class="p-3 rounded-2xl bg-white/85 border border-[#EAD8F5] flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-[#4A3B52]">${escapeHtml(p.name)} <span class="text-xs text-[#D64B8A]">(${p.score}分)</span></div>
+                <div class="flex gap-1.5 mt-1">
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${ans.artist ? 'bg-[#5EAFFF] text-white' : 'bg-[#F3EDF7] text-[#9E8BA8]'}">歌手 ${ans.artist ? '✓' : '...'}</span>
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${ans.title ? 'bg-[#FF6FA8] text-white' : 'bg-[#F3EDF7] text-[#9E8BA8]'}">歌名 ${ans.title ? '✓' : '...'}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (data.phase === 'review') {
+        stopAudio();
+        clearSimTimers();
+        const q = data.questions[data.currentIndex];
+        document.getElementById('online-round-badge').textContent = `第 ${data.currentIndex + 1} / ${data.questions.length} 題（批改中）`;
+        document.getElementById('online-review-cover').src = q.cover || "https://placehold.co/300x300/FFE4F2/5A4266?text=CD";
+        document.getElementById('online-review-title').textContent = q.title;
+        document.getElementById('online-review-artist').textContent = q.artist;
+        document.getElementById('online-host-review-bar').classList.toggle('hidden', !isHost);
+        document.getElementById('online-guest-review-wait').classList.toggle('hidden', isHost);
+
+        const revKey = `review_${data.currentIndex}`;
+        if (state.online.lastRoundKey !== revKey) {
+          state.online.lastRoundKey = revKey;
+          state.online.reviewArtistWinnerId = null;
+          state.online.reviewTitleWinnerId = null;
+        }
+        renderOnlineReviewLists(data, isHost);
+      }
+    }
+
+    function renderOnlineReviewLists(data, isHost) {
+      const answers = data.answers || {}, players = data.players || {};
+      const artistList = Object.entries(answers).filter(([, a]) => a.artist)
+        .map(([pid, a]) => ({ pid, name: players[pid]?.name || "玩家", text: a.artist.text, elapsed: a.artist.elapsed }))
+        .sort((a, b) => a.elapsed - b.elapsed);
+      const titleList = Object.entries(answers).filter(([, a]) => a.title)
+        .map(([pid, a]) => ({ pid, name: players[pid]?.name || "玩家", text: a.title.text, elapsed: a.title.elapsed }))
+        .sort((a, b) => a.elapsed - b.elapsed);
+
+      const renderCol = (elId, list, type) => {
+        const box = document.getElementById(elId);
+        if (!list.length) { box.innerHTML = `<div class="text-xs font-bold text-[#9E8BA8] py-4 text-center">本題沒有人送出答案</div>`; return; }
+        box.innerHTML = "";
+        list.forEach((item, idx) => {
+          const isWin = type === 'artist' ? state.online.reviewArtistWinnerId === item.pid : state.online.reviewTitleWinnerId === item.pid;
+          const row = document.createElement('div');
+          row.className = `p-3 rounded-2xl border-2 border-white shadow-sm flex items-center justify-between gap-2 transition-all ${isWin ? (type === 'artist' ? 'bg-[#5EAFFF] text-white' : 'bg-[#FF6FA8] text-white') : 'bg-white/90 text-[#4A3B52]'} ${isHost ? 'cursor-pointer hover:scale-[1.01]' : ''}`;
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${isWin ? 'bg-white/25 text-white' : 'bg-[#F3EDF7] text-[#6E597A]'}">#${idx + 1}</span>
+                <span class="font-bold text-xs">${escapeHtml(item.name)}</span>
+                <span class="font-mono text-xs font-bold opacity-80">${item.elapsed.toFixed(2)}s</span>
+              </div>
+              <div class="font-black text-base mt-1 break-words">${escapeHtml(item.text)}</div>
+            </div>
+            ${isHost ? `<span class="sewing-btn px-3 py-1 text-xs font-black shrink-0 ${isWin ? 'bg-[#FFE57F] text-[#5A4266]' : 'bg-[#FFF9FC] text-[#5A4266]'}">${isWin ? '✓ 給分' : (type === 'artist' ? '+1分' : '+3分')}</span>` : ''}
+          `;
+          if (isHost) {
+            row.onclick = () => {
+              if (type === 'artist') state.online.reviewArtistWinnerId = isWin ? null : item.pid;
+              else state.online.reviewTitleWinnerId = isWin ? null : item.pid;
+              renderOnlineReviewLists(data, isHost);
+            };
+          }
+          box.appendChild(row);
+        });
+      };
+      renderCol('review-artist-list', artistList, 'artist');
+      renderCol('review-title-list', titleList, 'title');
+    }
+
+    async function submitOnlineAnswer(field) {
+      const inp = document.getElementById(field === 'artist' ? 'input-online-artist' : 'input-online-title');
+      const text = inp.value.trim();
+      if (!text || !state.online.roomCode) return;
+      const elapsed = Math.max(0.01, (Date.now() - (state.online.roundAudioStartTime || Date.now())) / 1000);
+      if (state.online.isSim) {
+        const uid = state.online.myUid;
+        state.online.roomData.answers[uid] = { ...(state.online.roomData.answers[uid] || {}), [field]: { text, elapsed } };
+        renderOnlineRoom(state.online.roomData);
+        return;
+      }
+      try {
+        await updateDoc(getRoomRef(state.online.roomCode), { [`answers.${state.online.myUid}.${field}`]: { text, elapsed } });
+      } catch { showToast("送出失敗，請重試", "error"); }
+    }
+
+    function showSummary(playersArr, playlistName) {
+      stopAudio();
+      const sorted = [...playersArr].sort((a, b) => b.score - a.score);
+      document.getElementById('summary-subtitle').textContent = `主題 CD：${playlistName}`;
+      document.getElementById('summary-ranking-list').innerHTML = sorted.map((p, idx) => `
+        <div class="flex items-center justify-between p-4 rounded-2xl border-2 border-white shadow-sm ${idx === 0 ? 'bg-gradient-to-r from-[#FFF3C4] to-[#FFE4F2]' : 'bg-white/85'}">
+          <div class="flex items-center gap-3">
+            <span class="font-black text-xl w-8">${idx === 0 ? '👑' : `#${idx + 1}`}</span>
+            <span class="font-black text-lg text-[#4A3B52]">${escapeHtml(p.name)}</span>
+          </div>
+          <span class="font-black text-2xl text-[#D64B8A]">${p.score} 分</span>
+        </div>
+      `).join('');
+      showView('view-summary');
+    }
+
+    // =========================================================================
+    // 12. 事件綁定與初始化
+    // =========================================================================
+    document.getElementById('btn-home-logo').onclick = () => (state.online.unsubscribe || state.online.isSim) ? leaveOnlineRoom() : showView('view-home');
+    document.getElementById('btn-reset-history-home').onclick = resetTodayHistory;
+    document.getElementById('btn-wheel-prev').onclick = () => stepWheel(-1);
+    document.getElementById('btn-wheel-next').onclick = () => stepWheel(1);
+    document.getElementById('btn-deck-prev').onclick = () => stepWheel(-1);
+    document.getElementById('btn-deck-next').onclick = () => stepWheel(1);
+    document.getElementById('btn-deck-spin').onclick = () => {
+      state.deckSpinning = !state.deckSpinning;
+      setCdSpinning('home-active-cd', state.deckSpinning);
+      document.getElementById('btn-deck-spin').textContent = state.deckSpinning ? '⏯ 旋轉' : '▶ 啟動';
+    };
+
+    // DIY 空白專輯包裝互動
+    function openDiyCdModal() {
+      syncSourceTabsUI();
+      document.getElementById('modal-diy-cd').classList.remove('hidden');
+      setTimeout(() => {
+        const targetInput = state.diyModalMode === 'keyword'
+          ? document.getElementById('input-keyword')
+          : document.getElementById('input-yt-url');
+        targetInput?.focus();
+      }, 160);
+    }
+    document.getElementById('diy-sleeve-trigger').onclick = openDiyCdModal;
+    document.getElementById('diy-sleeve-trigger').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDiyCdModal(); }
+    });
+    document.getElementById('btn-close-diy-cd').onclick = () => document.getElementById('modal-diy-cd').classList.add('hidden');
+    document.getElementById('modal-diy-cd').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-diy-cd') document.getElementById('modal-diy-cd').classList.add('hidden');
+    });
+    document.querySelectorAll('.diy-mode-btn').forEach(b => {
+      b.onclick = () => { state.diyModalMode = b.dataset.diyMode; syncSourceTabsUI(); };
+    });
+    document.querySelectorAll('.keyword-chip').forEach(c => {
+      c.onclick = () => { document.getElementById('input-keyword').value = c.textContent; };
+    });
+    document.getElementById('btn-diy-burn').onclick = () => {
+      if (state.diyModalMode === 'keyword') {
+        const kw = document.getElementById('input-keyword').value.trim();
+        if (!kw) { showToast("請先在 CD 中間輸入想搜尋的關鍵字喔！", "error"); return; }
+        state.sourceTab = 'keyword';
+        state.diyLabel = kw;
+        triggerCdSwap('home-active-cd', getDiyCdMarkup(kw, 'keyword'), state.deckSpinning);
+        document.getElementById('home-mascot-speech').textContent = `自訂專輯「${kw}」已燒錄進播放器！選個模式馬上開玩 ✨`;
+      } else {
+        const ytUrl = document.getElementById('input-yt-url').value.trim();
+        if (!extractYtListId(ytUrl)) { showToast("請貼上包含 list= 的公開 YouTube 播放清單連結！", "error"); return; }
+        state.sourceTab = 'youtube';
+        state.diyLabel = "YT 專屬清單";
+        triggerCdSwap('home-active-cd', getDiyCdMarkup("YT 專屬清單", 'youtube'), state.deckSpinning);
+        document.getElementById('home-mascot-speech').textContent = "YouTube 專屬清單 CD 已放入播放器！準備無廣告開猜 📺✨";
+      }
+      document.getElementById('modal-diy-cd').classList.add('hidden');
+      syncSourceTabsUI();
+      renderCdWheel();
+      showToast("💿 自訂空白 CD 已燒錄並放入播放器！", "success");
+    };
+    document.getElementById('input-keyword').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('btn-diy-burn').click();
+    });
+    document.getElementById('input-yt-url').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('btn-diy-burn').click();
+    });
+
+    document.querySelectorAll('.qcount-btn').forEach(b => {
+      b.onclick = () => {
+        state.questionCount = Number(b.dataset.qcount);
+        document.querySelectorAll('.qcount-btn').forEach(x => {
+          const active = Number(x.dataset.qcount) === state.questionCount;
+          x.className = `qcount-btn sewing-btn w-10 h-8 text-[11px] font-black ${active ? 'bg-[#FFE57F] text-[#5A4266]' : 'bg-white text-[#6E597A]'}`;
+        });
+      };
+    });
+
+    // 實體聚會 Modal
+    document.getElementById('btn-open-local-modal').onclick = () => {
+      renderLocalPlayersModalList();
+      document.getElementById('modal-local-setup').classList.remove('hidden');
+    };
+    document.getElementById('btn-close-local-modal').onclick = () => document.getElementById('modal-local-setup').classList.add('hidden');
+    document.getElementById('btn-add-player').onclick = () => {
+      const inp = document.getElementById('input-new-player');
+      const name = inp.value.trim();
+      if (!name) return;
+      state.localPlayers.push({ id: `p_${Date.now()}`, name, score: 0 });
+      inp.value = "";
+      renderLocalPlayersModalList();
+    };
+    document.getElementById('input-new-player').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-add-player').click(); });
+    document.getElementById('btn-confirm-start-local').onclick = async () => {
+      document.getElementById('modal-local-setup').classList.add('hidden');
+      const pool = await buildQuestionPool();
+      if (pool) startLocalGame(pool);
+    };
+
+    // 實體遊戲控制
+    document.getElementById('btn-local-play').onclick = () => play15SecAudio(state.localGame.questions[state.localGame.currentIndex].previewUrl, 'local');
+    document.getElementById('btn-local-replay').onclick = () => play15SecAudio(state.localGame.questions[state.localGame.currentIndex].previewUrl, 'local');
+    document.getElementById('btn-local-mute').onclick = () => {
+      audioEl.muted = !audioEl.muted;
+      document.getElementById('btn-local-mute').textContent = audioEl.muted ? '🔇' : '🔊';
+    };
+    document.getElementById('btn-local-reveal').onclick = () => {
+      stopAudio();
+      const q = state.localGame.questions[state.localGame.currentIndex];
+      state.localGame.revealed = true;
+      document.getElementById('local-mystery-box').classList.add('hidden');
+      document.getElementById('local-reveal-box').classList.remove('hidden');
+      document.getElementById('local-scoring-box').classList.remove('hidden');
+      document.getElementById('btn-local-reveal').disabled = true;
+      document.getElementById('local-active-cd').innerHTML = getCoverCdMarkup(q.cover);
+      renderLocalScoringButtons();
+    };
+    document.getElementById('btn-local-next').onclick = () => {
+      state.localGame.selectedArtistWinners.forEach(pid => { const p = state.localPlayers.find(x => x.id === pid); if (p) p.score += 1; });
+      state.localGame.selectedTitleWinners.forEach(pid => { const p = state.localPlayers.find(x => x.id === pid); if (p) p.score += 3; });
+      if (state.localGame.currentIndex + 1 >= state.localGame.questions.length) {
+        showSummary(state.localPlayers, state.localGame.playlistName);
+      } else {
+        state.localGame.currentIndex += 1;
+        renderLocalQuestion(true);
+      }
+    };
+    document.getElementById('btn-local-quit').onclick = () => showView('view-home');
+
+    // 線上建立與加入
+    document.getElementById('btn-open-online-create-modal').onclick = () => document.getElementById('modal-online-create').classList.remove('hidden');
+    document.getElementById('btn-close-create-modal').onclick = () => document.getElementById('modal-online-create').classList.add('hidden');
+    document.getElementById('btn-confirm-create-online').onclick = async () => {
+      const hostName = document.getElementById('input-host-name').value.trim();
+      if (!hostName) { showToast("請輸入你的主持人暱稱！", "error"); return; }
+      document.getElementById('modal-online-create').classList.add('hidden');
+      const pool = await buildQuestionPool();
+      if (pool) await createOnlineRoom(pool, hostName);
+    };
+    document.getElementById('btn-confirm-create-sim').onclick = async () => {
+      const hostName = document.getElementById('input-host-name').value.trim() || "派對 DJ";
+      document.getElementById('modal-online-create').classList.add('hidden');
+      const pool = await buildQuestionPool();
+      if (pool) startSimOnlineRoom(pool, hostName);
+    };
+
+    document.getElementById('btn-go-online-join').onclick = () => {
+      document.getElementById('modal-join-code').value = document.getElementById('input-quick-room-code').value.trim().toUpperCase();
+      document.getElementById('modal-join').classList.remove('hidden');
+    };
+    document.getElementById('btn-modal-join-cancel').onclick = () => document.getElementById('modal-join').classList.add('hidden');
+    document.getElementById('btn-modal-join-confirm').onclick = async () => {
+      const code = document.getElementById('modal-join-code').value.trim().toUpperCase();
+      const name = document.getElementById('modal-join-name').value.trim();
+      if (!code || !name) { showToast("請輸入房號與暱稱", "error"); return; }
+      document.getElementById('modal-join').classList.add('hidden');
+      await joinOnlineRoom(code, name);
+    };
+
+    // 線上房內操作
+    document.getElementById('btn-copy-invite').onclick = () => {
+      const url = `${window.location.origin}${window.location.pathname}?room=${state.online.roomCode}`;
+      const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      showToast("已複製邀請連結 ✨", "success");
+    };
+    document.getElementById('btn-online-leave').onclick = leaveOnlineRoom;
+    document.getElementById('btn-online-start-game').onclick = () => {
+      if (state.online.isSim) {
+        state.online.roomData.phase = "playing";
+        state.online.roomData.currentIndex = 0;
+        state.online.roomData.answers = {};
+        renderOnlineRoom(state.online.roomData);
+        return;
+      }
+      updateDoc(getRoomRef(state.online.roomCode), { phase: "playing", currentIndex: 0, answers: {} });
+    };
+    document.getElementById('btn-online-manual-play').onclick = () => {
+      const d = state.online.roomData; if (!d) return;
+      document.getElementById('btn-online-manual-play').classList.add('hidden');
+      play15SecAudio(d.questions[d.currentIndex].previewUrl, 'online', () => { state.online.roundAudioStartTime = Date.now(); });
+    };
+    document.getElementById('btn-submit-artist').onclick = () => submitOnlineAnswer('artist');
+    document.getElementById('input-online-artist').addEventListener('keydown', e => { if (e.key === 'Enter') submitOnlineAnswer('artist'); });
+    document.getElementById('btn-submit-title').onclick = () => submitOnlineAnswer('title');
+    document.getElementById('input-online-title').addEventListener('keydown', e => { if (e.key === 'Enter') submitOnlineAnswer('title'); });
+    document.getElementById('btn-online-go-review').onclick = () => {
+      if (state.online.isSim) {
+        state.online.roomData.phase = "review";
+        renderOnlineRoom(state.online.roomData);
+        return;
+      }
+      updateDoc(getRoomRef(state.online.roomCode), { phase: "review" });
+    };
+    document.getElementById('btn-online-next-question').onclick = async () => {
+      const d = state.online.roomData; if (!d) return;
+      const updated = JSON.parse(JSON.stringify(d.players || {}));
+      if (state.online.reviewArtistWinnerId && updated[state.online.reviewArtistWinnerId]) updated[state.online.reviewArtistWinnerId].score += 1;
+      if (state.online.reviewTitleWinnerId && updated[state.online.reviewTitleWinnerId]) updated[state.online.reviewTitleWinnerId].score += 3;
+      const isLast = d.currentIndex + 1 >= d.questions.length;
+      if (state.online.isSim) {
+        d.players = updated;
+        d.phase = isLast ? "finished" : "playing";
+        d.currentIndex = isLast ? d.currentIndex : d.currentIndex + 1;
+        d.answers = {};
+        renderOnlineRoom(d);
+        return;
+      }
+      await updateDoc(getRoomRef(state.online.roomCode), {
+        players: updated, phase: isLast ? "finished" : "playing",
+        currentIndex: isLast ? d.currentIndex : d.currentIndex + 1, answers: {}
+      });
+    };
+    document.getElementById('btn-summary-home').onclick = () => (state.online.unsubscribe || state.online.isSim) ? leaveOnlineRoom() : showView('view-home');
+
+    // API 設定 Modal
+    function openSettings() {
+      document.getElementById('input-setting-yt-key').value = safeStorage.get('guess15_yt_api_key') || "";
+      document.getElementById('input-setting-fb-config').value = safeStorage.get('guess15_custom_fb_config') || "";
+      document.getElementById('modal-settings').classList.remove('hidden');
+    }
+    document.getElementById('btn-open-settings').onclick = openSettings;
+    document.getElementById('btn-open-settings-from-yt').onclick = openSettings;
+    document.getElementById('btn-close-settings').onclick = () => document.getElementById('modal-settings').classList.add('hidden');
+    document.getElementById('btn-settings-save').onclick = async () => {
+      const ytKey = document.getElementById('input-setting-yt-key').value.trim();
+      const fbRaw = document.getElementById('input-setting-fb-config').value.trim();
+      if (fbRaw) { try { JSON.parse(fbRaw); } catch { showToast("Firebase Config 不是有效的 JSON", "error"); return; } }
+      safeStorage.set('guess15_yt_api_key', ytKey);
+      safeStorage.set('guess15_custom_fb_config', fbRaw);
+      document.getElementById('modal-settings').classList.add('hidden');
+      syncSourceTabsUI();
+      showToast("設定已儲存 ✨", "success");
+      if (fbRaw) await initFirebase();
+    };
+
+    // 啟動初始化
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('home-active-cd').innerHTML = getPresetCdMarkup(PRESET_PLAYLISTS[0]);
+      renderCdWheel();
+      initWheelGestures();
+      syncSourceTabsUI();
+      await initFirebase();
+      const roomParam = new URLSearchParams(window.location.search).get('room');
+      if (roomParam) {
+        document.getElementById('modal-join-code').value = roomParam.toUpperCase();
+        document.getElementById('modal-join').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
